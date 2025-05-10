@@ -20,7 +20,10 @@ const components = {
 </script>
 
 <template>
-  <component :is="components[name]" class="v-svg-image" />
+  <component
+    :is="components[name]"
+    class="v-svg-image"
+  />
 </template>
 
 <style lang="scss" scoped>

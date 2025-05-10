@@ -1,19 +1,13 @@
-import withNuxt from './.nuxt/eslint.config.mjs'
+import { createConfigForNuxt } from '@nuxt/eslint-config'
 
-export default withNuxt(
-  // your custom flat configs go here, for example:
-  // {
-  //   files: ['**/*.ts', '**/*.tsx'],
-  //   rules: {
-  //     'no-console': 'off' // allow console.log in TypeScript files
-  //   }
-  // },
-  // {
-  //   ...
-  // }
-  {
-    rules: {
-      '@typescript-eslint/no-unused-vars': 0,
-    },
+export default createConfigForNuxt({
+  // options here
+  features: {
+    stylistic: true,
   },
-)
+}, {
+  rules: {
+    '@typescript-eslint/no-unused-vars': 0,
+    '@typescript-eslint/no-explicit-any': 0,
+  },
+})

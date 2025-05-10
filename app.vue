@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { LocaleUnion } from '@/shared/utils/locale'
+import { LANGUAGE_ENUM } from '@/shared/utils/locale'
 import { useExtraAppConfig } from '~/store/appConfig'
 
 const config = useRuntimeConfig()
@@ -11,11 +12,9 @@ const { antDesignLocale, antTheme } = useExtraAppConfig()
 watch(
   () => route.params.locale as LocaleUnion | undefined,
   (newLocale) => {
-    if (newLocale) {
-      setLocale(newLocale)
-    }
+    setLocale(newLocale || LANGUAGE_ENUM.EN)
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 watch(
@@ -27,13 +26,16 @@ watch(
       })
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 </script>
 
 <template>
   <div class="w-full h-full">
-    <AConfigProvider :locale="antDesignLocale" :theme="antTheme">
+    <AConfigProvider
+      :locale="antDesignLocale"
+      :theme="antTheme"
+    >
       <NuxtLayout>
         <NuxtPage />
       </NuxtLayout>

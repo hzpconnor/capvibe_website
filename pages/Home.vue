@@ -14,8 +14,8 @@ const videoUrls = {
 
 function handleTryFree() {
   navigateTo(
-    { path: isLoggedIn.value ? config.public.dashboardAppUrlMap.dashboardHome : config.public.dashboardAppUrlMap.signIn }, 
-    { external: true }
+    { path: isLoggedIn.value ? config.public.dashboardAppUrlMap.dashboardHome : config.public.dashboardAppUrlMap.signIn },
+    { external: true },
   )
 }
 </script>
@@ -33,7 +33,10 @@ function handleTryFree() {
           {{ $t('FOREGROUND_HOME.DESCRIPTION') }}
         </p>
         <div class="flex justify-center space-x-4">
-          <button class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-500" @click="handleTryFree">
+          <button
+            class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-500"
+            @click="handleTryFree"
+          >
             {{ $t('FOREGROUND_HOME.TRY_FREE') }}
           </button>
         </div>
@@ -52,7 +55,10 @@ function handleTryFree() {
                 autoplay
                 playsinline
               >
-                <source :src="videoUrls.original" type="video/mp4">
+                <source
+                  :src="videoUrls.original"
+                  type="video/mp4"
+                >
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
               <div class="absolute bottom-4 left-4 right-4">
@@ -76,7 +82,10 @@ function handleTryFree() {
                   autoplay
                   playsinline
                 >
-                  <source :src="videoUrls.scene1" type="video/mp4">
+                  <source
+                    :src="videoUrls.scene1"
+                    type="video/mp4"
+                  >
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
                 <div class="absolute bottom-2 left-2 right-2">
@@ -97,7 +106,10 @@ function handleTryFree() {
                   autoplay
                   playsinline
                 >
-                  <source :src="videoUrls.scene2" type="video/mp4">
+                  <source
+                    :src="videoUrls.scene2"
+                    type="video/mp4"
+                  >
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
                 <div class="absolute bottom-2 left-2 right-2">
@@ -118,7 +130,10 @@ function handleTryFree() {
                   autoplay
                   playsinline
                 >
-                  <source :src="videoUrls.scene3" type="video/mp4">
+                  <source
+                    :src="videoUrls.scene3"
+                    type="video/mp4"
+                  >
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
                 <div class="absolute bottom-2 left-2 right-2">
@@ -139,7 +154,10 @@ function handleTryFree() {
                   autoplay
                   playsinline
                 >
-                  <source :src="videoUrls.scene4" type="video/mp4">
+                  <source
+                    :src="videoUrls.scene4"
+                    type="video/mp4"
+                  >
                 </video>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
                 <div class="absolute bottom-2 left-2 right-2">
@@ -155,7 +173,10 @@ function handleTryFree() {
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-20">
+    <section
+      id="features"
+      class="py-20"
+    >
       <div class="container mx-auto px-6">
         <h2 class="text-3xl font-bold text-center mb-16">
           {{ $t('FOREGROUND_HOME.FEATURES.TITLE') }}
@@ -229,7 +250,10 @@ function handleTryFree() {
     </section>
 
     <!-- FAQ Section -->
-    <section id="pricing" class="py-20">
+    <section
+      id="pricing"
+      class="py-20"
+    >
       <div class="container mx-auto px-6">
         <h2 class="text-3xl font-bold text-center mb-16">
           {{ $t('FOREGROUND_HOME.FAQ.TITLE') }}
@@ -264,7 +288,10 @@ function handleTryFree() {
           {{ $t('FOREGROUND_HOME.CTA.TITLE') }}<br>
           {{ $t('FOREGROUND_HOME.CTA.SUBTITLE') }}
         </h2>
-        <button class="inline-block bg-purple-600 text-white px-8 py-4 rounded-lg hover:bg-purple-500" @click="handleTryFree">
+        <button
+          class="inline-block bg-purple-600 text-white px-8 py-4 rounded-lg hover:bg-purple-500"
+          @click="handleTryFree"
+        >
           {{ $t('FOREGROUND_HOME.CTA.START_FREE') }}
         </button>
       </div>

@@ -1,6 +1,6 @@
+import { createGlobalState } from '@vueuse/core'
 import type { UserProfile } from '@/client/api/profile'
 import { getProfile, LANGUAGE, SIGN_IN_METHOD } from '@/client/api/profile'
-import { createGlobalState } from '@vueuse/core'
 
 const generateColorFromName = (name: string): string => {
   // Use a consistent hash function to generate numbers from the name

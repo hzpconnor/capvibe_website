@@ -1,5 +1,17 @@
 {
   "files.associations": {
     "wrangler.json": "jsonc"
-  }
+  },
+  "comment#1": "https://eslint.style/guide/faq#vs-code",
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.rules.customizations": [
+    {
+      "rule": "@stylistic/*",
+      "fixable": true,
+      "severity": "info"
+    }
+  ]
 }

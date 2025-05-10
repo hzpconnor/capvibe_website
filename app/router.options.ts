@@ -8,9 +8,9 @@ declare module 'vue-router' {
 
 export default {
   // https://router.vuejs.org/api/interfaces/routeroptions.html#routes
-  routes: (_routes) => [
+  routes: _routes => [
     {
-      path: '/:locale(en)',
+      path: '/:locale(en)?',
       children: [
         {
           name: 'Home',

@@ -4,16 +4,27 @@ import svgLoader from 'vite-svg-loader'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  modules: [
+    '@nuxt/eslint',
+    'nitro-cloudflare-dev',
+    '@nuxtjs/i18n',
+    '@ant-design-vue/nuxt',
+    '@vueuse/nuxt',
+    '@nuxtjs/tailwindcss',
+  ],
   devtools: { enabled: true },
   app: {
     head: {
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/capvibe.svg' },
-        { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' }
+        { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' },
       ],
     },
   },
+
+  css: [
+    '~/assets/css/style.scss',
+  ],
   runtimeConfig: {
     public: {
       appName: 'Capvibe',
@@ -22,7 +33,18 @@ export default defineNuxtConfig({
       dashboardAppUrlMap: {
         dashboardHome: '/app/dashboard/home',
         signIn: '/app/sign-in',
+        signUp: '/app/sign-up',
       },
+    },
+  },
+  compatibilityDate: '2024-11-01',
+
+  nitro: {
+    preset: 'cloudflare-pages',
+
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
     },
   },
 
@@ -71,24 +93,15 @@ export default defineNuxtConfig({
       }),
     ],
   },
-
-  css: [
-    '~/assets/css/style.scss',
-  ],
   postcss: {
     plugins: {
       autoprefixer: {},
     },
   },
 
-  tailwindcss: {},
-
-  nitro: {
-    preset: 'cloudflare-pages',
-
-    cloudflare: {
-      deployConfig: true,
-      nodeCompat: true,
+  eslint: {
+    config: {
+      stylistic: true,
     },
   },
 
@@ -99,13 +112,5 @@ export default defineNuxtConfig({
       { code: 'en', name: 'English', file: 'en.json' },
     ],
   },
-
-  modules: [
-    '@nuxt/eslint',
-    'nitro-cloudflare-dev',
-    '@nuxtjs/i18n',
-    '@ant-design-vue/nuxt',
-    '@vueuse/nuxt',
-    '@nuxtjs/tailwindcss',
-  ],
+  tailwindcss: {},
 })

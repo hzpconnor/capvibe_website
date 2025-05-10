@@ -1,10 +1,9 @@
 import type { Locale } from 'ant-design-vue/es/locale-provider'
 
-import { LANGUAGE_ENUM, type LocaleUnion } from '@/shared/utils/locale'
-
 import { theme } from 'ant-design-vue'
 import enUS from 'ant-design-vue/es/locale/en_US'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
+import { LANGUAGE_ENUM, type LocaleUnion } from '@/shared/utils/locale'
 
 const ANT_DESIGN_LOCALE = {
   [LANGUAGE_ENUM.ZH]: zhCN,

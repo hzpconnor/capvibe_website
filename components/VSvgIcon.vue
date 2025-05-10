@@ -32,7 +32,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div :style="styles" class="v-svg-icon">
+  <div
+    :style="styles"
+    class="v-svg-icon"
+  >
     <svg aria-hidden="true">
       <use :xlink:href="symbolId" />
     </svg>

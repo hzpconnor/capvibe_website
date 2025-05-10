@@ -1,7 +1,6 @@
+import Axios from 'axios'
 import { useExtraAppConfig } from '@/store/appConfig'
 import { useAppToken } from '@/client/store/appToken'
-
-import Axios from 'axios'
 
 const appConfig = useExtraAppConfig()
 const { token } = useAppToken()

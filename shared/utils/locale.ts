@@ -3,4 +3,4 @@ export enum LANGUAGE_ENUM {
   EN = 'en',
 }
 
-export type LocaleUnion  = 'en'
+export type LocaleUnion = 'en'
