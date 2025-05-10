@@ -87,5 +87,18 @@ npm run deploy:dev
 # pnpm deploy to production
 pnpm deploy
 # deploy to test
-pnpm deploy deploy:dev
+pnpm deploy:dev
 ```
+
+## Router config file
+Router file path `./app/router.options.ts`.
+
+After modify the `title` and `description` attributes of object `meta`, the `title` and `description` of the page will change.
+
+```html
+  <title>Capvibe - Auto AI caption generator, Professional Video Captioning Tool</title>
+  <meta name="description" content="Transform your videos with Capvibe's AI Caption Generator. Generate professional captions with dynamic animations, AI voiceovers, and 100+ caption styles. Perfect for content creators, marketers, and video editors. Try free daily video captioning.">
+```
+
+## Internationalization(i18n)
+i18n file path `./i18n/locales/en.json`.

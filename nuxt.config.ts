@@ -109,7 +109,7 @@ export default defineNuxtConfig({
     strategy: 'no_prefix',
     defaultLocale: 'en',
     locales: [
-      { code: 'en', name: 'English', file: 'en.json' },
+      { code: 'en', name: 'English', files: ['./en/en.json', './en/seo.json'] },
     ],
   },
   tailwindcss: {},

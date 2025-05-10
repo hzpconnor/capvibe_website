@@ -1,7 +1,4 @@
 {
-  "TITLE": {
-    "HOME": "Home"
-  },
   "ERROR_404": {
     "TITLE": "Page not found",
     "DESCRIPTION": "Sorry, the page you visited does not exist or has been removed.",

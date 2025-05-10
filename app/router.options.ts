@@ -2,7 +2,8 @@ import type { RouterConfig } from '@nuxt/schema'
 
 declare module 'vue-router' {
   interface RouteMeta {
-    title?: string
+    title: string
+    description: string
   }
 }
 
@@ -18,13 +19,14 @@ export default {
           component: () => import('~/pages/Home.vue'),
           meta: {
             title: 'TITLE.HOME',
+            description: 'DESCRIPTION.HOME',
           },
         },
       ],
     },
     {
       path: '/:pathMatch(.*)*',
-      redirect: { name: 'Home', params: { locale: 'en' } },
+      redirect: { name: 'Home' },
     },
   ],
 } satisfies RouterConfig

@@ -18,13 +18,12 @@ watch(
 )
 
 watch(
-  () => route.meta.title,
-  (newTitle) => {
-    if (newTitle) {
-      useHead({
-        title: `${config.public.appName.toUpperCase()} - ${t(newTitle)}`,
-      })
-    }
+  () => [route.meta.title, route.meta.description],
+  ([newTitle, newDescription]) => {
+    useSeoMeta({
+      title: `${config.public.appName} - ${t(newTitle)}`,
+      description: t(newDescription),
+    })
   },
   { immediate: true },
 )
