@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import { useAppUser } from '@/client/store/appUser'
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
+const config = useRuntimeConfig()
 const { isLoggedIn } = useAppUser()
 
 const videoUrls = {
@@ -14,7 +13,10 @@ const videoUrls = {
 }
 
 function handleTryFree() {
-  router.push({ name: isLoggedIn.value ? 'DashboardHome' : 'SignIn' })
+  navigateTo(
+    { path: isLoggedIn.value ? config.public.dashboardAppUrlMap.dashboardHome : config.public.dashboardAppUrlMap.signIn }, 
+    { external: true }
+  )
 }
 </script>
 

@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import HomeSignIn from '@/client/components/HomeSignIn.client.vue'
-
 const { t } = useI18n()
 const config = useRuntimeConfig()
 

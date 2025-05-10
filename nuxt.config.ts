@@ -73,7 +73,6 @@ export default defineNuxtConfig({
   },
 
   css: [
-    '~/assets/css/main.css',
     '~/assets/css/style.scss',
   ],
   postcss: {
@@ -82,7 +81,7 @@ export default defineNuxtConfig({
     },
   },
 
-  tailwindcss: { exposeConfig: true },
+  tailwindcss: {},
 
   nitro: {
     preset: 'cloudflare-pages',
