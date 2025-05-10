@@ -73,3 +73,19 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## Deploy
+
+Deploy to Cloudflare.
+
+```bash
+# npm deploy to production
+npm run deploy
+# deploy to test
+npm run deploy:dev
+
+# pnpm deploy to production
+pnpm deploy
+# deploy to test
+pnpm deploy deploy:dev
+```
