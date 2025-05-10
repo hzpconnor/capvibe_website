@@ -85,9 +85,9 @@ npm run deploy
 npm run deploy:dev
 
 # pnpm deploy to production
-pnpm deploy
+pnpm run deploy
 # deploy to test
-pnpm deploy:dev
+pnpm run deploy:dev
 ```
 
 ## Router config file
