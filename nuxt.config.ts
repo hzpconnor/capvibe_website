@@ -1,16 +1,112 @@
+import process from 'node:process'
+import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
+import svgLoader from 'vite-svg-loader'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/capvibe.svg' },
+        { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' }
+      ],
+    },
+  },
+  runtimeConfig: {
+    public: {
+      appName: 'Capvibe',
+      javaServerUrl: process.env.NUXT_JAVA_SERVER_URL,
+      dashboardAppUrl: process.env.NUXT_DASHBOARD_APP_URL,
+      dashboardAppUrlMap: {
+        dashboardHome: '/app/dashboard/home',
+        signIn: '/app/sign-in',
+      },
+    },
+  },
+
+  vite: {
+    plugins: [
+      svgLoader({
+        defaultImport: 'component',
+        svgoConfig: {
+          plugins: [
+            {
+              name: 'cleanupIds',
+              params: {
+                remove: true,
+                minify: true,
+              },
+            },
+            'removeXMLProcInst',
+            'removeTitle',
+          ],
+        },
+      }),
+      createSvgIconsPlugin({
+        iconDirs: ['~/assets/icons'],
+        symbolId: 'icon-[dir]-[name]',
+        svgoOptions: {
+          plugins: [
+            {
+              name: 'convertColors',
+              params: {
+                currentColor: true,
+              },
+            },
+            {
+              name: 'cleanupIDs',
+              params: {
+                remove: true,
+                minify: true,
+              },
+            },
+            'removeXMLProcInst',
+            'convertStyleToAttrs',
+            'removeTitle',
+            'removeStyleElement',
+          ],
+        },
+      }),
+    ],
+  },
+
+  css: [
+    '~/assets/css/main.css',
+    '~/assets/css/style.scss',
+  ],
+  postcss: {
+    plugins: {
+      autoprefixer: {},
+    },
+  },
+
+  tailwindcss: { exposeConfig: true },
 
   nitro: {
-    preset: "cloudflare-pages",
+    preset: 'cloudflare-pages',
 
     cloudflare: {
       deployConfig: true,
-      nodeCompat: true
-    }
+      nodeCompat: true,
+    },
   },
 
-  modules: ["nitro-cloudflare-dev"]
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', name: 'English', file: 'en.json' },
+    ],
+  },
+
+  modules: [
+    '@nuxt/eslint',
+    'nitro-cloudflare-dev',
+    '@nuxtjs/i18n',
+    '@ant-design-vue/nuxt',
+    '@vueuse/nuxt',
+    '@nuxtjs/tailwindcss',
+  ],
 })

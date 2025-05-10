@@ -1,6 +1,42 @@
+<script setup lang="ts">
+import type { LocaleUnion } from '@/shared/utils/locale'
+import { useExtraAppConfig } from '~/store/appConfig'
+
+const config = useRuntimeConfig()
+const route = useRoute()
+const { t, setLocale } = useI18n()
+
+const { antDesignLocale, antTheme } = useExtraAppConfig()
+
+watch(
+  () => route.params.locale as LocaleUnion | undefined,
+  (newLocale) => {
+    if (newLocale) {
+      setLocale(newLocale)
+    }
+  },
+  { immediate: true }
+)
+
+watch(
+  () => route.meta.title,
+  (newTitle) => {
+    if (newTitle) {
+      useHead({
+        title: `${config.public.appName.toUpperCase()} - ${t(newTitle)}`,
+      })
+    }
+  },
+  { immediate: true }
+)
+</script>
+
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+  <div class="w-full h-full">
+    <AConfigProvider :locale="antDesignLocale" :theme="antTheme">
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
+    </AConfigProvider>
   </div>
 </template>

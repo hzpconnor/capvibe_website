@@ -1,24 +1,49 @@
 {
-	"name": "capvibe-website",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"generate": "nuxt generate",
-		"preview": "npm run build && wrangler pages dev",
-		"postinstall": "nuxt prepare",
-		"deploy": "npm run build && wrangler pages deploy",
-		"cf-typegen": "wrangler types"
-	},
-	"dependencies": {
-		"nuxt": "^3.17.2",
-		"vue": "^3.5.13",
-		"vue-router": "^4.5.1"
-	},
-	"devDependencies": {
-		"@cloudflare/workers-types": "^4.20250508.0",
-		"nitro-cloudflare-dev": "^0.2.2",
-		"wrangler": "^4.14.4"
-	}
+  "name": "capvibe-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@9.12.2+sha256.2ef6e547b0b07d841d605240dce4d635677831148cd30f6d564b8f4f928f73d2",
+  "scripts": {
+    "build": "nuxt build",
+    "build:dev": "nuxt build --dotenv .env.development",
+    "dev": "nuxt dev --dotenv .env.development",
+    "generate": "nuxt generate",
+    "preview": "npm run build && wrangler pages dev",
+    "preview:dev": "npm run build:dev && wrangler pages dev",
+    "postinstall": "nuxt prepare",
+    "deploy": "npm run build && wrangler pages deploy",
+    "deploy:dev": "npm run build:dev && wrangler pages deploy --branch dev",
+    "cf-typegen": "wrangler types",
+    "lint": "eslint --cache .",
+    "lint:fix": "eslint --fix ./src/**/*.{ts,vue}"
+  },
+  "dependencies": {
+    "@ant-design-vue/nuxt": "1.4.6",
+    "@nuxtjs/i18n": "9.5.4",
+    "@nuxtjs/tailwindcss": "6.14.0",
+    "@vueuse/core": "^13.1.0",
+    "@vueuse/nuxt": "13.1.0",
+    "ant-design-vue": ">=4",
+    "axios": "^1.9.0",
+    "lodash-es": "^4.17.21",
+    "nuxt": "^3.17.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250508.0",
+    "@nuxt/eslint": "^1.3.0",
+    "@types/lodash-es": "^4.17.12",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.26.0",
+    "nitro-cloudflare-dev": "^0.2.2",
+    "postcss": "^8.5.3",
+    "sass": "^1.87.0",
+    "tailwindcss": "3",
+    "typescript": "^5.8.3",
+    "vite-plugin-svg-icons": "^2.0.1",
+    "vite-svg-loader": "^5.1.0",
+    "wrangler": "^4.14.4"
+  }
 }
