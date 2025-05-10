@@ -51,27 +51,27 @@
     }
   },
   "FOREGROUND_HOME": {
-    "TITLE_BREAKDOWN": "Breakdown",
-    "TITLE_VIRAL_VIDEOS": "viral videos.",
-    "TITLE_RECREATE": "Recreate",
-    "TITLE_SCENE_BY_SCENE": "scene-by-scene.",
-    "DESCRIPTION": "Deconstruct trending videos, replicate them scene-by-scene, and add dynamic captions with AI voiceovers to create professional content with ease.",
+    "TITLE_BREAKDOWN": "AI",
+    "TITLE_VIRAL_VIDEOS": "Caption Generator",
+    "TITLE_RECREATE": "Transform Your",
+    "TITLE_SCENE_BY_SCENE": "Videos with AI",
+    "DESCRIPTION": "Generate professional captions with AI voiceovers, dynamic animations, and attention-grabbing effects to make your videos stand out.",
     "TRY_FREE": "Try Free",
-    "ORIGINAL_VIRAL_VIDEO": "Original Viral Video",
+    "ORIGINAL_VIRAL_VIDEO": "Original Video",
     "SCENE": "Scene {number}",
     "FEATURES": {
-      "TITLE": "Create viral videos in 3 steps",
+      "TITLE": "Create engaging videos in 3 steps",
       "AI_VIDEO_BREAKDOWN": {
-        "TITLE": "AI Video Breakdown",
-        "DESCRIPTION": "Upload trending videos and let AI extract the scene structure, transitions, and key selling points to identify viral elements."
+        "TITLE": "AI Caption Generator",
+        "DESCRIPTION": "Upload your videos and let AI generate high-quality captions with various animation templates and attention-grabbing effects."
       },
       "DYNAMIC_CAPTIONS": {
         "TITLE": "Dynamic Captions",
-        "DESCRIPTION": "Generate high-converting captions with various animation templates, precise timeline control, and attention-grabbing effects."
+        "DESCRIPTION": "Choose from 100+ caption styles with precise timing control, animations, and effects to make your content more engaging."
       },
       "AI_VOICEOVERS": {
         "TITLE": "AI Voiceovers",
-        "DESCRIPTION": "Choose from 100+ natural-sounding AI voices with emotion control to enhance your video's expressiveness and impact."
+        "DESCRIPTION": "Select from 100+ natural-sounding AI voices with emotion control to add professional narration to your videos."
       }
     },
     "COMMUNITY": {
@@ -84,7 +84,7 @@
         },
         "VIDEOS_CREATED": {
           "NUMBER": "8M+",
-          "LABEL": "Videos Created"
+          "LABEL": "Videos Captioned"
         },
         "TOTAL_VIEWS": {
           "NUMBER": "6B+",
@@ -95,14 +95,14 @@
     "FAQ": {
       "TITLE": "Frequently Asked Questions",
       "QUESTIONS": {
-        "HOW_IT_WORKS": "How does Capvibe work?",
-        "VIDEO_TYPES": "What types of videos can I upload for breakdown?",
+        "HOW_IT_WORKS": "How does the AI Caption Generator work?",
+        "VIDEO_TYPES": "What types of videos can I add captions to?",
         "LANGUAGES": "Which languages and voiceover options are supported?"
       }
     },
     "CTA": {
-      "TITLE": "Get started now",
-      "SUBTITLE": "Create one video for free every day",
+      "TITLE": "Start creating now",
+      "SUBTITLE": "Generate captions for one video free every day",
       "START_FREE": "Start Free"
     }
   }
