@@ -5,7 +5,7 @@ import { defineOrganization } from 'nuxt-schema-org/schema'
 import packageJson from './package.json'
 
 // Google tag (gtag.js)
-const googleTagScripts = import.meta.env.MODE === 'production' && process.env.NUXT_MODE === 'production'
+const googleTagScripts = process.env.NUXT_ENV === 'production' && process.env.NUXT_MODE === 'production'
   ? [
       { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-RGPH4TX7S2' },
       {
@@ -55,7 +55,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      appName: 'Capvibe',
+      appName: packageJson.app.name,
+      siteName: packageJson.app.siteName,
       javaServerUrl: process.env.NUXT_JAVA_SERVER_URL,
       mainAppUrl: process.env.NUXT_MAIN_APP_URL,
       dashboardAppUrl: process.env.NUXT_DASHBOARD_APP_URL,
@@ -74,6 +75,13 @@ export default defineNuxtConfig({
     cloudflare: {
       deployConfig: true,
       nodeCompat: true,
+    },
+
+    prerender: {
+      crawlLinks: true,
+      routes: [
+        '/',
+      ],
     },
   },
 
@@ -143,6 +151,11 @@ export default defineNuxtConfig({
     locales: [
       { code: 'en', name: 'English', files: ['en/en.json', 'en/seo.json'] },
     ],
+  },
+  // https://github.com/harlan-zw/nuxt-seo/issues/370#issuecomment-2567235044
+  // https://nuxtseo.com/docs/og-image/guides/zero-runtime
+  ogImage: {
+    zeroRuntime: true,
   },
   // robots.txt
   robots: {

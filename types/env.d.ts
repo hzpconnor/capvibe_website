@@ -14,7 +14,8 @@ declare module 'h3' {
 declare global {
   namespace NodeJS {
     interface ProcessEnv {
-      NUXT_MODE: string
+      NUXT_MODE?: 'production'
+      NUXT_ENV: 'development' | 'production'
       NUXT_MAIN_APP_URL: string
       NUXT_JAVA_SERVER_URL: string
       NUXT_DASHBOARD_APP_URL: string

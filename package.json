@@ -1,15 +1,16 @@
 {
   "name": "capvibe-website",
   "app": {
-    "name": "Capvibe"
+    "name": "Capvibe",
+    "siteName": "CAPVIBE.AI"
   },
   "type": "module",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@9.12.2+sha256.2ef6e547b0b07d841d605240dce4d635677831148cd30f6d564b8f4f928f73d2",
   "scripts": {
-    "build": "nuxt build --dotenv .env.production",
-    "build:dev": "nuxt build --dotenv .env.development",
+    "build": "cross-env NUXT_MODE=production nuxt build --dotenv .env.production",
+    "build:dev": "cross-env NUXT_MODE=production nuxt build --dotenv .env.development",
     "dev": "nuxt dev --dotenv .env.development",
     "generate": "nuxt generate",
     "preview": "npm run build && wrangler pages dev",
@@ -46,6 +47,7 @@
     "@types/lodash-es": "^4.17.12",
     "autoprefixer": "^10.4.21",
     "commitizen": "^4.3.1",
+    "cross-env": "^7.0.3",
     "eslint": "^9.26.0",
     "git-cz": "^4.9.0",
     "nitro-cloudflare-dev": "^0.2.2",
