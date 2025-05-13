@@ -19,7 +19,7 @@ defineOgImageComponent('NuxtSeo', {
 
 useHead({
   link: [
-    { rel: 'canonical', href: config.public.mainAppUrl },
+    { rel: 'canonical', href: 'https://www.capvibe.ai' },
   ],
 })
 
