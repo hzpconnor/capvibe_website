@@ -9,6 +9,18 @@ const { t, setLocale } = useI18n()
 
 const { antDesignLocale, antTheme } = useExtraAppConfig()
 
+defineOgImageComponent('NuxtSeo', {
+  theme: '#9333ea',
+  colorMode: 'dark',
+  siteLogo: '/capvibe-title.svg',
+})
+
+useHead({
+  link: [
+    { rel: 'canonical', href: config.public.mainAppUrl },
+  ],
+})
+
 watch(
   () => route.params.locale as LocaleUnion | undefined,
   (newLocale) => {

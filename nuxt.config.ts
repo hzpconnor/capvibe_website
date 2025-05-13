@@ -1,6 +1,23 @@
 import process from 'node:process'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import svgLoader from 'vite-svg-loader'
+import { defineOrganization } from 'nuxt-schema-org/schema'
+import packageJson from './package.json'
+
+// Google tag (gtag.js)
+const googleTagScripts = import.meta.env.MODE === 'production' && process.env.NUXT_MODE === 'production'
+  ? [
+      { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-RGPH4TX7S2' },
+      {
+        textContent: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-RGPH4TX7S2');
+        `,
+      },
+    ]
+  : []
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -11,6 +28,10 @@ export default defineNuxtConfig({
     '@ant-design-vue/nuxt',
     '@vueuse/nuxt',
     '@nuxtjs/tailwindcss',
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
+    'nuxt-og-image',
+    'nuxt-schema-org',
   ],
   devtools: { enabled: true },
   app: {
@@ -19,16 +40,24 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/capvibe.svg' },
         { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' },
       ],
+      script: [
+        ...googleTagScripts,
+      ],
     },
   },
 
   css: [
     '~/assets/css/style.scss',
   ],
+  site: {
+    url: process.env.NUXT_MAIN_APP_URL,
+    name: packageJson.app.name,
+  },
   runtimeConfig: {
     public: {
       appName: 'Capvibe',
       javaServerUrl: process.env.NUXT_JAVA_SERVER_URL,
+      mainAppUrl: process.env.NUXT_MAIN_APP_URL,
       dashboardAppUrl: process.env.NUXT_DASHBOARD_APP_URL,
       dashboardAppUrlMap: {
         dashboardHome: '/app/dashboard/home',
@@ -108,9 +137,28 @@ export default defineNuxtConfig({
   i18n: {
     strategy: 'no_prefix',
     defaultLocale: 'en',
+    experimental: {
+      generatedLocaleFilePathFormat: 'off',
+    },
     locales: [
-      { code: 'en', name: 'English', files: ['./en/en.json', './en/seo.json'] },
+      { code: 'en', name: 'English', files: ['en/en.json', 'en/seo.json'] },
     ],
+  },
+  // robots.txt
+  robots: {
+    disallow: [],
+  },
+  // https://nuxtseo.com/docs/schema-org/guides/setup-identity
+  schemaOrg: {
+    identity: defineOrganization({
+      name: packageJson.app.name,
+      logo: '/capvibe-logo.png',
+    }),
+  },
+  // sitemap.xml
+  sitemap: {
+    urls: ['/'],
+    excludeAppSources: true,
   },
   tailwindcss: {},
 })
