@@ -10,10 +10,17 @@ const googleTagScripts = process.env.NUXT_ENV === 'production' && process.env.NU
       { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-RGPH4TX7S2' },
       {
         textContent: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-RGPH4TX7S2');
+          const cookies = document.cookie.split(' ').reduce((obj, cookie) => {
+            const [key, value] = cookie.slice(0, -1).split('=')
+            return { [key]: value ?? '', ...obj }
+          }, {})
+          if (cookies.ncc_c !== undefined) {
+            console.log('Google tag is enabled.')
+            window.dataLayer = window.dataLayer || []
+            function gtag(){dataLayer.push(arguments)}
+            gtag('js', new Date())
+            gtag('config', 'G-RGPH4TX7S2')
+          }
         `,
       },
     ]

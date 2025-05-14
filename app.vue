@@ -7,10 +7,19 @@ const config = useRuntimeConfig()
 const router = useRouter()
 const route = useRoute()
 const { t, setLocale, locale } = useI18n()
+const { isConsentGiven } = useCookieControl()
 
 const { antDesignLocale, antTheme } = useExtraAppConfig()
 const curHref = computed(() => router.currentRoute.value.path)
 
+// Accept cookies
+watch(isConsentGiven, (newval) => {
+  if (newval) {
+    window.location.reload()
+  }
+})
+
+// OgImage
 defineOgImageComponent('NuxtSeo', {
   theme: '#9333ea',
   colorMode: 'dark',
@@ -23,6 +32,7 @@ useHead({
   ],
 })
 
+// Locale
 watch(
   () => route.params.locale as LocaleUnion | undefined,
   (newLocale) => {
@@ -31,6 +41,7 @@ watch(
   { immediate: true },
 )
 
+// Meta attributes title and description
 watch(
   () => [route.meta.title, route.meta.description],
   ([newTitle, newDescription]) => {
