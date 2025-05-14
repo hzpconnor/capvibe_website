@@ -6,17 +6,7 @@ import packageJson from './package.json'
 
 // Google tag (gtag.js)
 const googleTagScripts = process.env.NUXT_ENV === 'production' && process.env.NUXT_MODE === 'production'
-  ? [
-      { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-RGPH4TX7S2' },
-      {
-        textContent: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-RGPH4TX7S2');
-        `,
-      },
-    ]
+  ? [{ async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-RGPH4TX7S2' }]
   : []
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -56,6 +46,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
+      nuxtEnv: process.env.NUXT_ENV,
+      nuxtMode: process.env.NUXT_MODE,
       appName: packageJson.app.name,
       siteName: packageJson.app.siteName,
       javaServerUrl: process.env.NUXT_JAVA_SERVER_URL,
