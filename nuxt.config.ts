@@ -32,6 +32,7 @@ export default defineNuxtConfig({
     '@nuxtjs/robots',
     'nuxt-og-image',
     'nuxt-schema-org',
+    '@dargmuesli/nuxt-cookie-control',
   ],
   devtools: { enabled: true },
   app: {
@@ -134,6 +135,10 @@ export default defineNuxtConfig({
     plugins: {
       autoprefixer: {},
     },
+  },
+  // https://nuxt.com/modules/cookie-control
+  cookieControl: {
+    isControlButtonEnabled: false,
   },
 
   eslint: {

@@ -6,7 +6,7 @@ import { useExtraAppConfig } from '~/store/appConfig'
 const config = useRuntimeConfig()
 const router = useRouter()
 const route = useRoute()
-const { t, setLocale } = useI18n()
+const { t, setLocale, locale } = useI18n()
 
 const { antDesignLocale, antTheme } = useExtraAppConfig()
 const curHref = computed(() => router.currentRoute.value.path)
@@ -59,6 +59,7 @@ watch(
 
 <template>
   <div class="w-full h-full">
+    <CookieControl :locale="locale" />
     <AConfigProvider
       :locale="antDesignLocale"
       :theme="antTheme"
@@ -69,3 +70,13 @@ watch(
     </AConfigProvider>
   </div>
 </template>
+
+<style lang="scss">
+.cookieControl__BarButtons {
+  display: flex;
+  justify-content: flex-end;
+  button:last-child {
+    display: none;
+  }
+}
+</style>
