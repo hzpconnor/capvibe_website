@@ -91,6 +91,7 @@ pnpm run deploy:dev
 ```
 
 ## Router config file
+
 Router file path `./app/router.options.ts`.
 
 After modify the `title` and `description` attributes of object `meta`, the `title` and `description` of the page will change.
@@ -101,4 +102,31 @@ After modify the `title` and `description` attributes of object `meta`, the `tit
 ```
 
 ## Internationalization(i18n)
-i18n file path `./i18n/locales/en.json`.
+
+i18n files path: 
+
+- **./i18n/locales/en.json**
+- **./i18n/locales/seo.json**
+
+## Content
+
+Static text content file path: `./content/en/*.md`, Steps to create static text content:
+
+- Create a markdown file in the `./content/en` directory, for example: `./content/en/cookies.md`.
+- Create a Vue component with the same name in the `./pages/Article` directory, using `CamelCase` convention with capitalize first letter, for example: `Cookies.vue`
+- The component content is:
+```html
+<script lang="ts" setup>
+// example: const { data: page } = await useAsyncData(() => queryCollection('content').path('/en/cookies').first())
+const { data: page } = await useAsyncData(() => queryCollection('content').path('/en/YourFile').first())
+</script>
+
+<template>
+  <ContentRenderer
+    v-if="page"
+    :value="page"
+  />
+</template>
+```
+- Open it `./app/router.options.ts` router file, then add the route to the `articleRoutes` array.
+

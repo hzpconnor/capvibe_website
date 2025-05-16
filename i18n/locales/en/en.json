@@ -13,38 +13,30 @@
     "SIGN_UP": "Sign Up - It's Free",
     "MY_DASHBOARD": "My Dashboard",
     "GET_STARTED": "Get Started",
-    "COMPANY": {
-      "TITLE": "Company",
-      "ABOUT_US": "About Us",
-      "CAREERS": "Careers",
-      "PRESS": "Press"
-    },
-    "PRODUCT": {
-      "TITLE": "Product",
-      "FEATURES": "Features",
-      "PRICING": "Pricing",
-      "UPDATES": "Updates"
-    },
-    "RESOURCES": {
-      "TITLE": "Resources",
-      "BLOG": "Blog",
-      "HELP_CENTER": "Help Center",
-      "GUIDES": "Guides"
-    },
-    "SOCIAL": {
-      "TITLE": "Social",
-      "TWITTER": "Twitter",
-      "INSTAGRAM": "Instagram",
-      "TIKTOK": "TikTok"
-    },
-    "LEGAL": {
-      "TITLE": "Legal",
-      "TERMS": "Terms",
-      "PRIVACY": "Privacy",
-      "COOKIES": "Cookies"
-    },
     "FOOTER": {
       "ALL_RIGHTS_RESERVED": "All rights reserved."
+    },
+    "FREE_AI_TOOLS": {
+      "TITLE": "Free AI Tools",
+      "VIEW_ALL": "View all AI tools",
+      "TOOLS": {
+        "AI_AVATAR": {
+          "NAME": "AI Avatar",
+          "DESCRIPTION": "Create realistic AI avatars for your videos and presentations"
+        },
+        "AI_IMAGE": {
+          "NAME": "AI Image Generator",
+          "DESCRIPTION": "Generate stunning images from text descriptions using AI"
+        },
+        "AI_VIDEO": {
+          "NAME": "AI Video",
+          "DESCRIPTION": "Create and edit videos with AI assistance"
+        },
+        "AI_VOICE": {
+          "NAME": "AI Voice Generator",
+          "DESCRIPTION": "Create natural-sounding voiceovers with AI technology"
+        }
+      }
     }
   },
   "FOREGROUND_HOME": {
@@ -91,16 +83,323 @@
     },
     "FAQ": {
       "TITLE": "Frequently Asked Questions",
-      "QUESTIONS": {
-        "HOW_IT_WORKS": "How does the AI Caption Generator work?",
-        "VIDEO_TYPES": "What types of videos can I add captions to?",
-        "LANGUAGES": "Which languages and voiceover options are supported?"
+      "ITEMS": {
+        "AI_CAPTION": {
+          "QUESTION": "How does the AI caption generator work?",
+          "ANSWER": "Our AI caption generator uses advanced speech recognition technology to automatically transcribe your video content. Then, our AI analyzes the transcription for key points and emotional context, generating perfectly timed captions with appropriate styling. You can choose from various pre-designed templates or customize every aspect of your captions including fonts, colors, animations, and positioning. The entire process takes just minutes, saving you hours of manual captioning work."
+        },
+        "VIDEO_FORMATS": {
+          "QUESTION": "What video formats are supported?",
+          "ANSWER": "Capvibe supports all major video formats including MP4, MOV, AVI, WMV, and MKV. You can upload videos up to 2GB in size and up to 30 minutes in length on our standard plans. Our platform is optimized for vertical videos (9:16 aspect ratio) commonly used on platforms like TikTok, Instagram Reels, and YouTube Shorts, but we also support horizontal (16:9) and square (1:1) formats. If you have special format requirements, our premium plans offer support for additional formats and longer videos."
+        },
+        "LANGUAGES": {
+          "QUESTION": "Which languages and voiceover options are supported?",
+          "ANSWER": "Our AI caption generator currently supports transcription and caption generation in over 50 languages, including English, Spanish, French, German, Chinese, Japanese, Korean, Arabic, and many more. For AI voiceovers, we offer 100+ natural-sounding voices across 30+ languages with various accents, ages, and emotional tones. Premium voices feature enhanced emotional range and expression control. We're constantly adding new languages and voices to our library based on user feedback and market demand."
+        },
+        "ACCURACY": {
+          "QUESTION": "How accurate is the automatic transcription?",
+          "ANSWER": "Our AI transcription technology achieves over 95% accuracy for clear audio in supported languages. Factors that may affect accuracy include background noise, speaker accents, technical terminology, and audio quality. After automatic transcription, our platform provides an easy-to-use editor where you can review and correct any errors before generating your final captions. For professional or critical content, we recommend a quick review of the transcription for optimal results. Premium plans include enhanced accuracy models specifically trained for different accents and industry-specific terminology."
+        },
+        "CUSTOMIZATION": {
+          "QUESTION": "Can I customize the caption styles?",
+          "ANSWER": "Absolutely! Capvibe offers extensive customization options for your captions. You can adjust fonts, sizes, colors, backgrounds, positioning, animations, and timing. We provide 100+ pre-designed templates to get you started quickly, but every element is fully customizable to match your brand identity or creative vision. You can save your custom styles as templates for future use, ensuring consistency across all your videos. Our premium plans include additional advanced animation effects, custom font uploads, and brand kit integration for seamless styling across your entire content library."
+        },
+        "EXPORT": {
+          "QUESTION": "What export options are available?",
+          "ANSWER": "Capvibe offers multiple export options to suit your needs. You can export your captioned videos as MP4 files in various resolutions (up to 4K) and quality settings. We also support direct export of SRT or VTT subtitle files for platforms that handle captions separately. For accessibility compliance, you can generate caption files that meet ADA and WCAG standards. Premium users can access additional export formats, batch exporting capabilities, and direct publishing integrations with platforms like TikTok, Instagram, YouTube, and Facebook."
+        }
       }
     },
     "CTA": {
       "TITLE": "Start creating now",
       "SUBTITLE": "Generate captions for one video free every day",
       "START_FREE": "Start Free"
+    },
+    "PRICE_SECTION": {
+      "TITLE": "Simple, flexible pricing",
+      "SUBTITLE": "Purchase credits that you can use anytime within 180 days. Pay only for what you need with no monthly commitments.",
+      "CREDIT_PACKS": {
+        "VALID_DAYS": "Valid for 180 days",
+        "SMALL_PROJECT": "Perfect for small projects",
+        "NO_SUBSCRIPTION": "No subscription required",
+        "CONTENT_CREATOR": "Popular for content creators",
+        "SAVINGS_13": "13% savings compared to 200 credits",
+        "REGULAR_CREATOR": "Ideal for regular content creators",
+        "SAVINGS_17": "Save 17% compared to 500 credits",
+        "TEAM_BUSINESS": "Perfect for teams and businesses",
+        "SAVINGS_39": "39% savings on bulk credits",
+        "GET_STARTED": "Get Started"
+      },
+      "CREDIT_USAGE": {
+        "TITLE": "Credit Usage Guide",
+        "TABLE": {
+          "FEATURE": "Feature",
+          "CREDIT_COST": "Credit Cost",
+          "USAGE_TYPE": "Usage Type"
+        },
+        "DISCLAIMER": "Credits are used for all features and services in Capvibe. Each action will consume a specific number of credits. Credits are valid for 180 days from the purchase date."
+      }
+    }
+  },
+  "ABOUT": {
+    "TITLE": "About",
+    "SUBTITLE": "Transforming video content creation with AI-powered caption generation technology",
+    "STORY": {
+      "TITLE": "Our Story",
+      "P1": "Born in the heart of New York in 2025, Capvibe started in a small garage apartment where our founders, Jennifer and Michael, were frustrated by the hours they spent manually adding captions to videos for their YouTube channels. They knew there had to be a better way.",
+      "P2": "With initial funding from angel investors and their own savings, they assembled a small team of engineers and content creators to build what would become Capvibe. After six months of late nights fueled by pizza and energy drinks, they launched the first beta version at SXSW, where it immediately caught the attention of creators and tech media alike.",
+      "P3": "Today, Capvibe has grown from that scrappy startup to a company serving over 100,000 creators nationwide, from independent TikTok influencers to Fortune 500 marketing teams. We've stayed true to our roots: building technology that gives creators back their most valuable asset—time—while helping them produce content that stands out in an increasingly crowded digital landscape."
+    },
+    "MISSION": {
+      "TITLE": "Our Mission",
+      "DESCRIPTION": "To empower every creator with the freedom to express their vision, by making professional-grade video tools accessible to all Americans, from bedroom YouTubers to Hollywood producers.",
+      "CARDS": {
+        "WORK_SMARTER": {
+          "TITLE": "Work Smarter",
+          "DESCRIPTION": "Cut your caption creation time from hours to minutes with our AI-powered automation, giving you the freedom to focus on what matters."
+        },
+        "EXPRESS_YOURSELF": {
+          "TITLE": "Express Yourself",
+          "DESCRIPTION": "Unleash your creativity with dynamic animations and effects that help you stand out and make your unique voice heard."
+        },
+        "GROW_AUDIENCE": {
+          "TITLE": "Grow Your Audience",
+          "DESCRIPTION": "Boost engagement and build your personal brand with professional-quality captions that keep viewers watching longer."
+        }
+      }
+    },
+    "TEAM": {
+      "TITLE": "Our Leadership Team",
+      "MEMBERS": {
+        "ROBERT": {
+          "NAME": "Robert Johnson",
+          "POSITION": "CEO & Co-Founder",
+          "DESCRIPTION": "Former AI Research Lead at Capvibe with 10+ years in machine learning and computer vision."
+        },
+        "MICHAEL": {
+          "NAME": "Michael Anderson",
+          "POSITION": "CTO & Co-Founder",
+          "DESCRIPTION": "Previously led engineering at a leading streaming platform. Expert in scalable AI systems."
+        },
+        "EMILY": {
+          "NAME": "Emily Wilson",
+          "POSITION": "Chief Product Officer",
+          "DESCRIPTION": "Former content creator with 5M+ followers. Brings creator perspective to product development."
+        }
+      }
+    },
+    "VALUES": {
+      "TITLE": "Our Core Values",
+      "ITEMS": {
+        "INNOVATION": {
+          "TITLE": "Innovation & Disruption",
+          "DESCRIPTION": "We challenge the status quo and aren't afraid to break things to make them better. Our team thrives on finding new solutions to old problems."
+        },
+        "CUSTOMER": {
+          "TITLE": "Customer Obsession",
+          "DESCRIPTION": "We start with the customer and work backwards. Every feature we build begins with asking \"How does this create value for creators?\""
+        },
+        "ACTION": {
+          "TITLE": "Bias for Action",
+          "DESCRIPTION": "Speed matters. We value calculated risk-taking over analysis paralysis, and believe that done is better than perfect."
+        },
+        "EQUALITY": {
+          "TITLE": "Equal Opportunity",
+          "DESCRIPTION": "We believe in making our tools accessible to everyone, regardless of background, and in building a diverse team that reflects the creators we serve."
+        }
+      }
+    },
+    "JOIN_TEAM": {
+      "TITLE": "Join the Capvibe Team",
+      "DESCRIPTION": "We're always looking for talented individuals who are passionate about AI, video, and empowering creators.",
+      "BUTTON": "View Open Positions"
+    },
+    "CTA": {
+      "TITLE": "Ready to transform your videos?",
+      "DESCRIPTION": "Join over 100,000 creators who are using Capvibe to create engaging, professional captions for their videos.",
+      "BUTTON": "Try Free"
+    }
+  },
+  "COOKIE_CONTROL": {
+    "TITLE": "Cookies",
+    "DESCRIPTION": "We and our partners use technology to gather or record personal information about how you interact with our site. This allows us to improve and personalize our products and services, perform analytics, support marketing efforts, and fulfill your requests. We may also share this information with marketing vendors, social media platforms, and analytics partners, which some state laws might define as \"targeted advertising,\" \"selling,\" or \"sharing.\" By using our website, you acknowledge and agree to our",
+    "TERMS_OF_USE": "Terms of Use",
+    "AND": "and",
+    "PRIVACY_POLICY": "Privacy Policy"
+  },
+  "CAREERS": {
+    "HERO": {
+      "TITLE": "Join the Capvibe Team",
+      "DESCRIPTION": "Help us transform video content creation with AI-powered technology"
+    },
+    "WHY_JOIN_US": {
+      "TITLE": "Why Join Us",
+      "IMPACTFUL": {
+        "TITLE": "Impactful Work",
+        "DESCRIPTION": "Build technology that helps creators worldwide express their vision and reach their audience more effectively."
+      },
+      "INNOVATION": {
+        "TITLE": "Innovation Focus",
+        "DESCRIPTION": "Work with cutting-edge AI technology and solve challenging problems in video processing, computer vision, and natural language."
+      },
+      "CULTURE": {
+        "TITLE": "Great Culture",
+        "DESCRIPTION": "Join a diverse team that values collaboration, bias for action, and customer obsession in everything we do."
+      }
+    },
+    "BENEFITS": {
+      "TITLE": "Benefits & Perks",
+      "ITEMS": {
+        "HEALTHCARE": {
+          "TITLE": "Comprehensive Healthcare",
+          "DESCRIPTION": "Medical, dental, and vision coverage for you and your dependents."
+        },
+        "PTO": {
+          "TITLE": "Unlimited PTO",
+          "DESCRIPTION": "Take time off when you need it, with a minimum of 3 weeks encouraged."
+        },
+        "FLEX_WORK": {
+          "TITLE": "Flexible Work",
+          "DESCRIPTION": "Hybrid work model with flexibility to work remotely when needed."
+        },
+        "LEARNING": {
+          "TITLE": "Learning Budget",
+          "DESCRIPTION": "Annual budget for courses, conferences, and professional development."
+        },
+        "EQUITY": {
+          "TITLE": "Equity Compensation",
+          "DESCRIPTION": "Share in the company's success with competitive equity packages."
+        },
+        "PERKS": {
+          "TITLE": "Office Perks",
+          "DESCRIPTION": "Catered lunches, snacks, and team events in our vibrant office space."
+        }
+      }
+    },
+    "OPEN_POSITIONS": {
+      "TITLE": "Open Positions",
+      "APPLY_NOW": "Apply Now",
+      "CUSTOMER_EXPERIENCE": {
+        "COMMUNITY_MANAGER": {
+          "TITLE": "Community Manager",
+          "DESCRIPTION": "Build and nurture our creator community, organize events, and be the voice of our users internally."
+        },
+        "SUPPORT_AGENT": {
+          "TITLE": "Customer Support Agent (EMEA/ APAC/ LATAM)",
+          "DESCRIPTION": "Provide exceptional support to our global user base across different time zones and languages."
+        },
+        "ENABLEMENT_LEAD": {
+          "TITLE": "CX Enablement Lead, Customer Support",
+          "DESCRIPTION": "Develop training programs and resources to empower our support team to deliver exceptional customer experiences."
+        }
+      },
+      "MARKETING": {
+        "CONTENT_LEAD": {
+          "TITLE": "Content Marketing Lead",
+          "DESCRIPTION": "Develop and execute our content strategy across blog, social media, and educational resources."
+        },
+        "CREATIVE_STRATEGY": {
+          "TITLE": "Creative Strategy Associate, Performance",
+          "DESCRIPTION": "Create compelling ad creative and optimize performance across digital marketing channels."
+        },
+        "PERFORMANCE_MANAGER": {
+          "TITLE": "Performance Marketing Manager",
+          "DESCRIPTION": "Drive user acquisition through paid channels with a focus on ROI and scalable growth."
+        },
+        "PRODUCT_MARKETING": {
+          "TITLE": "Product Marketing Lead",
+          "DESCRIPTION": "Own the go-to-market strategy for new features and position our product effectively in the market."
+        },
+        "SOCIAL_MEDIA": {
+          "TITLE": "Social Media Intern",
+          "DESCRIPTION": "Help manage our social media presence and create engaging content for our community."
+        }
+      },
+      "PRODUCT": {
+        "GROWTH_PM": {
+          "TITLE": "Product Manager, Growth",
+          "DESCRIPTION": "Lead our growth initiatives, focusing on user acquisition, activation, and retention strategies."
+        }
+      }
+    },
+    "HIRING_PROCESS": {
+      "TITLE": "Our Hiring Process",
+      "STEPS": {
+        "APPLICATION_REVIEW": {
+          "TITLE": "Application Review",
+          "DESCRIPTION": "Our team reviews your application and resume to assess your qualifications and experience."
+        },
+        "SCREENING": {
+          "TITLE": "Initial Screening",
+          "DESCRIPTION": "A 30-minute call with our recruiting team to discuss your background and interest in the role."
+        },
+        "ASSESSMENT": {
+          "TITLE": "Skills Assessment",
+          "DESCRIPTION": "Depending on the role, you may be asked to complete a practical assessment related to your skills."
+        },
+        "INTERVIEWS": {
+          "TITLE": "Team Interviews",
+          "DESCRIPTION": "Meet with potential team members and stakeholders to discuss your experience and approach to work."
+        },
+        "OFFER": {
+          "TITLE": "Offer & Onboarding",
+          "DESCRIPTION": "If selected, you'll receive an offer and our team will guide you through the onboarding process."
+        }
+      }
+    },
+    "CTA": {
+      "TITLE": "Don't see the right role?",
+      "DESCRIPTION": "We're always looking for talented individuals to join our team. Send us your resume and we'll keep you in mind for future opportunities.",
+      "CONTACT_US": "Contact Us"
+    }
+  },
+  "PARTNERS": {
+    "TITLE": "Capvibe",
+    "TITLE_HIGHLIGHT": "Partners",
+    "SUBTITLE": "Join our network of partners to drive innovation in video content creation and reach new audiences",
+    "PARTNERSHIP_OPPORTUNITIES": {
+      "TITLE": "Partnership Opportunities",
+      "DESCRIPTION_1": "At Capvibe, we believe that collaboration accelerates innovation. Our partnership program offers various opportunities for businesses to integrate with our AI-powered caption technology, expand their market reach, and create mutual value for our customers.",
+      "DESCRIPTION_2": "Whether you're a content platform, video editing software, creative agency, or educational institution, we're excited to explore how we can work together to enhance video accessibility and engagement."
+    },
+    "PARTNERSHIP_TYPES": {
+      "TITLE": "Types of Partnerships",
+      "TECH_INTEGRATION": {
+        "TITLE": "Technology Integration",
+        "DESCRIPTION": "Integrate Capvibe's API into your platform or product to offer AI-powered caption generation to your users. Access our SDK and developer resources to build seamless experiences."
+      },
+      "RESELLER": {
+        "TITLE": "Reseller Program",
+        "DESCRIPTION": "Join our reseller network to offer Capvibe's premium caption technology to your clients. Enjoy competitive commission rates, marketing support, and dedicated account management."
+      },
+      "MARKETING": {
+        "TITLE": "Marketing Partnerships",
+        "DESCRIPTION": "Collaborate on co-marketing initiatives, joint webinars, content creation, and cross-promotion to reach new audiences and strengthen brand awareness in the creator economy."
+      },
+      "EDUCATION": {
+        "TITLE": "Educational Partnerships",
+        "DESCRIPTION": "Special programs for educational institutions to incorporate Capvibe into their curriculum. Help students learn modern video production techniques with access to cutting-edge AI tools."
+      }
+    },
+    "BENEFITS": {
+      "TITLE": "Partner Benefits",
+      "MARKET_EXPANSION": {
+        "TITLE": "Market Expansion",
+        "DESCRIPTION": "Reach new audiences and expand your market share through cross-promotion and integrated offerings."
+      },
+      "REVENUE_GROWTH": {
+        "TITLE": "Revenue Growth",
+        "DESCRIPTION": "Create new revenue streams through commission-based models and value-added services."
+      },
+      "INNOVATION_EDGE": {
+        "TITLE": "Innovation Edge",
+        "DESCRIPTION": "Stay at the forefront of AI video technology by partnering with a leader in the space."
+      }
+    },
+    "CTA": {
+      "TITLE": "Let's Build Something Great Together",
+      "SUBTITLE": "Join the Capvibe partner ecosystem and help shape the future of video content creation.",
+      "CONTACT_BUTTON": "Contact Partnerships Team"
     }
   }
 }

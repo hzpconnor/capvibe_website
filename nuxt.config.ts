@@ -1,4 +1,5 @@
 import process from 'node:process'
+import path from 'node:path'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import svgLoader from 'vite-svg-loader'
 import { defineOrganization } from 'nuxt-schema-org/schema'
@@ -23,11 +24,13 @@ export default defineNuxtConfig({
     'nuxt-og-image',
     'nuxt-schema-org',
     '@dargmuesli/nuxt-cookie-control',
+    '@nuxt/content',
   ],
   devtools: { enabled: true },
   app: {
     head: {
       link: [
+        { rel: 'canonical', href: 'https://www.capvibe.ai' },
         { rel: 'icon', type: 'image/svg+xml', href: '/capvibe.svg' },
         { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' },
       ],
@@ -40,6 +43,12 @@ export default defineNuxtConfig({
   css: [
     '~/assets/css/style.scss',
   ],
+
+  router: {
+    options: {
+      scrollBehaviorType: 'smooth',
+    },
+  },
   site: {
     url: process.env.NUXT_MAIN_APP_URL,
     name: packageJson.app.name,
@@ -97,7 +106,7 @@ export default defineNuxtConfig({
         },
       }),
       createSvgIconsPlugin({
-        iconDirs: ['~/assets/icons'],
+        iconDirs: [path.resolve(__dirname, './assets/icons')],
         symbolId: 'icon-[dir]-[name]',
         svgoOptions: {
           plugins: [
@@ -167,7 +176,12 @@ export default defineNuxtConfig({
   },
   // sitemap.xml
   sitemap: {
-    urls: ['/'],
+    urls: [
+      '/',
+      '/about',
+      '/careers',
+      '/partners',
+    ],
     excludeAppSources: true,
   },
   tailwindcss: {},

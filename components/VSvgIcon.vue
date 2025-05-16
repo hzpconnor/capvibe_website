@@ -48,7 +48,7 @@ export default defineComponent({
   justify-content: center;
   align-items: center;
   font-size: 16px;
-  color: #333;
+  color: currentColor;
   user-select: none;
   svg {
     width: 1em;

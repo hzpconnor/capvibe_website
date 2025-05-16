@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-const { locale } = useI18n()
 const { isConsentGiven } = useCookieControl()
 const config = useRuntimeConfig()
+const { localeRouteMap } = useExtraLocaleRoute()
 
 const win: any = window
 
@@ -29,7 +29,25 @@ function initGoogleAnalytics() {
 </script>
 
 <template>
-  <CookieControl :locale="locale" />
+  <CookieControl>
+    <template #bar>
+      <div class="flex-1 mr-6">
+        <h2>{{ $t('COOKIE_CONTROL.TITLE') }}</h2>
+        <div class="text-base">
+          {{ $t('COOKIE_CONTROL.DESCRIPTION') }}
+          <NuxtLink
+            :to="localeRouteMap.terms"
+            class="underline"
+          >{{ $t('COOKIE_CONTROL.TERMS_OF_USE') }}</NuxtLink>
+          {{ $t('COOKIE_CONTROL.AND') }}
+          <NuxtLink
+            :to="localeRouteMap.privacy"
+            class="underline"
+          >{{ $t('COOKIE_CONTROL.PRIVACY_POLICY') }}</NuxtLink>.
+        </div>
+      </div>
+    </template>
+  </CookieControl>
 </template>
 
 <style lang="scss">

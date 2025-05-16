@@ -1,23 +1,6 @@
 import { request } from './appRequest'
-
-export enum SIGN_IN_METHOD {
-  GOOGLE = 'GOOGLE',
-  EMAIL_LOGIN = 'EMAIL_LOGIN',
-}
-
-export enum LANGUAGE {
-  ENGLISH = 'ENGLISH',
-}
-
-export interface UserProfile {
-  emailVerified: boolean
-  fullName: string
-  id: string
-  profileImageUrl: string
-  email: string
-  signInMethod: SIGN_IN_METHOD
-  language: LANGUAGE
-}
+import type { UserProfile } from '@/types/api/profile'
+import { LANGUAGE, SIGN_IN_METHOD } from '@/types/api/profile'
 
 export async function getProfile() {
   const { data: responseData } = await request.get<ResponseData<UserProfile>>('/api/user/profile')

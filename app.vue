@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { LocaleUnion } from '@/shared/utils/locale'
 import { LANGUAGE_ENUM } from '@/shared/utils/locale'
+import { delay } from '@/shared/utils/tools'
 import { useExtraAppConfig } from '~/store/appConfig'
+
+// svg icons
+import 'virtual:svg-icons-register'
+
+const rootRef = ref<HTMLDivElement>()
 
 const config = useRuntimeConfig()
 const router = useRouter()
@@ -11,17 +17,30 @@ const { t, setLocale } = useI18n()
 const { antDesignLocale, antTheme } = useExtraAppConfig()
 const curHref = computed(() => router.currentRoute.value.path)
 
+router.beforeEach(async (to, from, next) => {
+  next()
+
+  await delay(200)
+
+  if (document && to.hash) {
+    const doc = document.querySelector(to.hash)
+
+    if (doc) {
+      doc.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+  }
+
+  if (rootRef.value) {
+    rootRef.value.scrollTo(0, 0)
+  }
+})
+
 // OgImage
 defineOgImageComponent('NuxtSeo', {
   theme: '#9333ea',
   colorMode: 'dark',
   siteLogo: '/capvibe-title.svg',
-})
-
-useHead({
-  link: [
-    { rel: 'canonical', href: 'https://www.capvibe.ai' },
-  ],
 })
 
 // Locale
@@ -61,13 +80,16 @@ watch(
 </script>
 
 <template>
-  <div class="w-full h-full">
+  <div
+    ref="rootRef"
+    class="w-full h-full overflow-auto"
+  >
     <VCookieControl />
     <AConfigProvider
       :locale="antDesignLocale"
       :theme="antTheme"
     >
-      <NuxtLayout>
+      <NuxtLayout :name="route.meta.layout">
         <NuxtPage />
       </NuxtLayout>
     </AConfigProvider>

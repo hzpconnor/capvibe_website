@@ -1,8 +1,20 @@
 {
   "TITLE": {
-    "HOME": "Auto AI caption generator, subtitle generator tool"
+    "HOME": "Auto AI caption generator, subtitle generator tool",
+    "COOKIES": "Cookie Policy",
+    "TERMS": "Terms of Service",
+    "PRIVACY": "Privacy Policy",
+    "ABOUT": "About",
+    "CAREERS": "Careers",
+    "PARTNERS": "Partners"
   },
   "DESCRIPTION": {
-    "HOME": "Capvibe is an AI-powered caption and subtitle generator for Instagram, YouTube, and TikTok. Create professional captions and accurate subtitles effortlessly."
+    "HOME": "Capvibe is an AI-powered caption and subtitle generator for Instagram, YouTube, and TikTok. Create professional captions and accurate subtitles effortlessly.",
+    "COOKIES": "Cookie Policy",
+    "TERMS": "Terms of Service",
+    "PRIVACY": "Privacy Policy",
+    "ABOUT": "About",
+    "CAREERS": "Careers",
+    "PARTNERS": "Partners"
   }
 }

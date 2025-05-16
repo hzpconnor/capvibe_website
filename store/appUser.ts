@@ -1,6 +1,6 @@
 import { createGlobalState } from '@vueuse/core'
-import type { UserProfile } from '@/client/api/profile'
-import { getProfile, LANGUAGE, SIGN_IN_METHOD } from '@/client/api/profile'
+import type { UserProfile } from '@/types/api/profile'
+import { LANGUAGE, SIGN_IN_METHOD } from '@/types/api/profile'
 
 const generateColorFromName = (name: string): string => {
   // Use a consistent hash function to generate numbers from the name
@@ -34,14 +34,9 @@ export const useAppUser = createGlobalState(() => {
     return !!userProfile.value.id
   })
 
-  const refreshUserProfile = async () => {
-    userProfile.value = await getProfile()
-  }
-
   return {
     userProfile,
     isLoggedIn,
     avatarBgColor,
-    refreshUserProfile,
   }
 })
