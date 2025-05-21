@@ -1,6 +1,10 @@
-# Terms of Service
-
-Last updated: May 1, 2025
+---
+title: Terms of Service
+description: "Terms of Service"
+image: /assets/content/default.png
+date: 2025-05-19
+category: Article
+---
 
 ## 1. Introduction
 

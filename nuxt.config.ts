@@ -25,6 +25,7 @@ export default defineNuxtConfig({
     'nuxt-schema-org',
     '@dargmuesli/nuxt-cookie-control',
     '@nuxt/content',
+    '@nuxt/image',
   ],
   devtools: { enabled: true },
   app: {
@@ -165,7 +166,6 @@ export default defineNuxtConfig({
   },
   // robots.txt
   robots: {
-    disallow: [],
   },
   // https://nuxtseo.com/docs/schema-org/guides/setup-identity
   schemaOrg: {
@@ -181,8 +181,13 @@ export default defineNuxtConfig({
       '/about',
       '/careers',
       '/partners',
+      '/blog',
+      '/help',
     ],
     excludeAppSources: true,
   },
-  tailwindcss: {},
+  tailwindcss: {
+    cssPath: '~/assets/css/tailwind.css',
+    exposeConfig: true,
+  },
 })

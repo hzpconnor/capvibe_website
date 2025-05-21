@@ -6,10 +6,8 @@ import 'github-markdown-css/github-markdown-dark.css'
   <div id="layout-article">
     <VNavigationBar />
 
-    <main class="container mx-auto px-6 py-12 pt-32 flex justify-center">
-      <article class="max-w-4xl markdown-body">
-        <slot />
-      </article>
+    <main class="container mx-auto px-4 py-12 pt-32">
+      <slot />
     </main>
 
     <VFooter />
@@ -21,9 +19,11 @@ import 'github-markdown-css/github-markdown-dark.css'
   background-color: transparent;
 
   a {
-    color: #c084fc;
+    @apply text-primary-400;
+    // color: #c084fc;
     &:hover {
-      color: #d8b4fe;
+      @apply text-primary-300;
+      // color: #d8b4fe;
     }
   }
 }

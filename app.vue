@@ -26,7 +26,14 @@ router.beforeEach(async (to, from, next) => {
     const doc = document.querySelector(to.hash)
 
     if (doc) {
-      doc.scrollIntoView({ behavior: 'smooth' })
+      const scrollElement = getScrollElement(doc as HTMLElement)
+
+      if (scrollElement) {
+        scrollElement.scrollTo({
+          top: getOffsetTop(doc as HTMLElement) - 80,
+          behavior: 'smooth',
+        })
+      }
       return
     }
   }
@@ -55,9 +62,14 @@ watch(
 // Meta attributes title and description
 watch(
   () => [route.meta.title, route.meta.description],
-  ([newTitle, newDescription]) => {
-    const title = `${config.public.appName} - ${t(newTitle)}`
-    const description = t(newDescription)
+  async ([newTitle, newDescription]) => {
+    let title: string | undefined = undefined
+    let description: string | undefined = undefined
+
+    if (route.name !== 'ArticleDefault' && route.name !== 'BlogDefault' && route.name !== 'HelpDefault') {
+      title = `${config.public.appName} - ${t(newTitle)}`
+      description = t(newDescription)
+    }
 
     useSeoMeta({
       title,
@@ -82,7 +94,7 @@ watch(
 <template>
   <div
     ref="rootRef"
-    class="w-full h-full overflow-auto"
+    class="w-full h-full overflow-auto relative"
   >
     <VCookieControl />
     <AConfigProvider

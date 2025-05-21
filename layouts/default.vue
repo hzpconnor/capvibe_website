@@ -6,7 +6,7 @@
   <div id="layout-default">
     <VNavigationBar />
 
-    <main class="pt-32">
+    <main class="container mx-auto pt-32">
       <slot />
     </main>
 

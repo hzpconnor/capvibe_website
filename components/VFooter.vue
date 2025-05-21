@@ -62,8 +62,8 @@ const footerLinks = computed<FooterLink[]>(() => {
     {
       title: 'Resources',
       links: [
-        { label: 'Blog', href: '/' },
-        { label: 'Help Center', href: '/' },
+        { label: 'Blog', href: localeRouteMap.value.blog },
+        { label: 'Help Center', href: localeRouteMap.value.help },
       ],
     },
     {

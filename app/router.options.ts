@@ -10,51 +10,55 @@ declare module 'vue-router' {
 }
 
 const articleRoutes: RouteRecordRaw[] = [
-  // {
-  //   name: 'ArticleDefault',
-  //   path: 'article/:article(.*)',
-  //   component: () => import('~/pages/Article/ArticleDefault.vue'),
-  //   meta: {
-  //     title: '',
-  //     description: '',
-  //     layout: 'article',
-  //   },
-  // },
   {
-    path: 'article',
-    children: [
-      {
-        name: 'Cookies',
-        path: 'cookies',
-        component: () => import('~/pages/Article/Cookies.vue'),
-        meta: {
-          title: 'TITLE.COOKIES',
-          description: 'DESCRIPTION.COOKIES',
-          layout: 'article',
-        },
-      },
-      {
-        name: 'Privacy',
-        path: 'privacy',
-        component: () => import('~/pages/Article/Privacy.vue'),
-        meta: {
-          title: 'TITLE.PRIVACY',
-          description: 'DESCRIPTION.PRIVACY',
-          layout: 'article',
-        },
-      },
-      {
-        name: 'Terms',
-        path: 'terms',
-        component: () => import('~/pages/Article/Terms.vue'),
-        meta: {
-          title: 'TITLE.TERMS',
-          description: 'DESCRIPTION.TERMS',
-          layout: 'article',
-        },
-      },
-      // new article routes
-    ],
+    name: 'ArticleDefault',
+    path: 'article/:article(.*)',
+    component: () => import('~/pages/Article/ArticleDefault.vue'),
+    meta: {
+      title: '',
+      description: '',
+      layout: 'article',
+    },
+  },
+  {
+    name: 'Blog',
+    path: 'blog',
+    component: () => import('~/pages/Article/Blog.vue'),
+    meta: {
+      title: 'TITLE.BLOG',
+      description: 'DESCRIPTION.BLOG',
+      layout: 'default',
+    },
+  },
+  {
+    name: 'BlogDefault',
+    path: 'blog/:article(.*)',
+    component: () => import('~/pages/Article/BlogDefault.vue'),
+    meta: {
+      title: '',
+      description: '',
+      layout: 'article',
+    },
+  },
+  {
+    name: 'Help',
+    path: 'help',
+    component: () => import('~/pages/Article/HelpCenter.vue'),
+    meta: {
+      title: 'TITLE.HELP',
+      description: 'DESCRIPTION.HELP',
+      layout: 'default',
+    },
+  },
+  {
+    name: 'HelpDefault',
+    path: 'help/:article(.*)',
+    component: () => import('~/pages/Article/HelpDefault.vue'),
+    meta: {
+      title: '',
+      description: '',
+      layout: 'article',
+    },
   },
 ]
 

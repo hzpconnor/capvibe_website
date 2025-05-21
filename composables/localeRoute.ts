@@ -16,12 +16,14 @@ export const useExtraLocaleRoute = () => {
   const localeRouteMap = computed(() => {
     return {
       home: localeRoute({ name: 'Home' }),
-      terms: localeRoute({ name: 'Terms' }),
-      privacy: localeRoute({ name: 'Privacy' }),
-      cookies: localeRoute({ name: 'Cookies' }),
+      terms: localeRoute({ name: 'ArticleDefault', params: { article: 'terms' } }),
+      privacy: localeRoute({ name: 'ArticleDefault', params: { article: 'privacy' } }),
+      cookies: localeRoute({ name: 'ArticleDefault', params: { article: 'cookies' } }),
       about: localeRoute({ name: 'About' }),
       careers: localeRoute({ name: 'Careers' }),
       partners: localeRoute({ name: 'Partners' }),
+      blog: localeRoute({ name: 'Blog' }),
+      help: localeRoute({ name: 'Help' }),
     }
   })
 

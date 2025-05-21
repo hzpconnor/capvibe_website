@@ -1,6 +1,11 @@
 {
+  "tailwindCSS.experimental.configFile": ".nuxt/tailwind/postcss.mjs",
   "files.associations": {
-    "wrangler.json": "jsonc"
+    "wrangler.json": "jsonc",
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": true
   },
   "comment#1": "https://eslint.style/guide/faq#vs-code",
   "editor.formatOnSave": false,

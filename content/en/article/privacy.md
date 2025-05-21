@@ -1,6 +1,10 @@
-# Privacy Policy
-
-Last updated: May 1, 2025
+---
+title: Privacy Policy
+description: "Privacy Policy"
+image: /assets/content/default.png
+date: 2025-05-19
+category: Article
+---
 
 ## 1. Introduction
 

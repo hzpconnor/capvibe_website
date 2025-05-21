@@ -401,5 +401,15 @@
       "SUBTITLE": "Join the Capvibe partner ecosystem and help shape the future of video content creation.",
       "CONTACT_BUTTON": "Contact Partnerships Team"
     }
+  },
+  "CONTENT": {
+    "BLOG": "Blog",
+    "BACK_TO_BLOG": "Back to Blog",
+    "BLOG_SUBTITLE": "Blogs",
+    "BLOG_DESCRIPTION": "Stay updated with the latest news, tips, and insights from the Capvibe team. Learn how to use our AI caption generator and voiceover tools to create engaging videos for your audience.",
+    "HELP_CENTER": "Help Center",
+    "BACK_TO_HELP_CENTER": "Back to Help Center",
+    "HELP_CENTER_DESCRIPTION": "Get help with Capvibe's AI caption and subtitle generator. Learn how to use our tools to create professional captions and subtitles for your videos.",
+    "READ_MORE": "Read More"
   }
 }

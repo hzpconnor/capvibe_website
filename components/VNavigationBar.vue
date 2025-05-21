@@ -50,7 +50,7 @@ const resources = computed<LinkItem[]>(() => {
       name: 'Help Center',
       description: 'Get answers to your questions and learn how to use Capvibe',
       icon: 'help-center',
-      link: '#',
+      link: localeRouteMap.value.help,
     },
     {
       name: 'Careers',
@@ -62,7 +62,7 @@ const resources = computed<LinkItem[]>(() => {
       name: 'Blog',
       description: 'Tips, tutorials and insights about creating better video content',
       icon: 'blog',
-      link: '#',
+      link: localeRouteMap.value.blog,
     },
     {
       name: 'Partners',
@@ -79,7 +79,10 @@ const resources = computed<LinkItem[]>(() => {
     <div class="container mx-auto px-6 py-4">
       <div class="flex justify-between items-center">
         <div class="flex items-center space-x-8">
-          <NuxtLink :to="localeRouteMap.home">
+          <NuxtLink
+            :to="localeRouteMap.home"
+            class="focus-visible:outline-none"
+          >
             <VSvgImage
               name="CapvibeTitle"
               class="w-[160px]"

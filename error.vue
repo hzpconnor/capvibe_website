@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-const props = defineProps({
+defineProps({
   error: Object as () => NuxtError,
 })
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="min-h-screen flex items-center justify-center">
     <div class="text-center px-4">
-      <h1 class="text-9xl font-bold text-gray-800">
+      <h1 class="text-9xl font-bold text-white">
         {{ error?.statusCode || '404' }}
       </h1>
-      <h2 class="text-2xl font-semibold text-gray-600 mt-4">
+      <h2 class="text-2xl font-semibold text-white mt-4">
         {{ error?.statusMessage || $t('ERROR_404.TITLE') }}
       </h2>
-      <p class="text-gray-500 mt-4 mb-8">
+      <p class="text-white mt-4 mb-8">
         {{ $t('ERROR_404.DESCRIPTION') }}
       </p>
       <NuxtLink

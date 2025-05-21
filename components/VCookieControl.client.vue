@@ -54,6 +54,9 @@ function initGoogleAnalytics() {
 .cookieControl__BarButtons {
   display: flex;
   justify-content: flex-end;
+  button:first-child {
+    @apply bg-primary-500 text-white;
+  }
   button:last-child {
     display: none;
   }

@@ -3,7 +3,7 @@
   // line-height: 1.5;
   // color-scheme: light dark;
   color: #e5e7eb;
-  background-color: #000;
+  background-color: #000000e6;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -19,6 +19,7 @@ html {
   /* 隐藏滚动条（在IE和Edge两个浏览器中很难更改样式，固采取隐藏方式） */
   ::-webkit-scrollbar {
     width: 4px;
+    height: 4px;
     padding-right: 2px;
   }
   ::-webkit-scrollbar-thumb {
@@ -71,6 +72,7 @@ a {
 
 .gradient-text {
   background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
