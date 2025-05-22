@@ -3,7 +3,6 @@ title: Cookie Policy
 description: "Cookie Policy"
 image: /assets/content/default.png
 date: 2025-05-19
-category: Article
 ---
 
 ## 1. Introduction

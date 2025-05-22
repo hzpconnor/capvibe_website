@@ -5,7 +5,7 @@ declare module 'vue-router' {
   interface RouteMeta {
     title: string
     description: string
-    layout: 'article' | 'default'
+    layout: 'article' | 'default' | 'help'
   }
 }
 
@@ -42,22 +42,12 @@ const articleRoutes: RouteRecordRaw[] = [
   },
   {
     name: 'Help',
-    path: 'help',
+    path: 'help/:article(.*)?',
     component: () => import('~/pages/Article/HelpCenter.vue'),
     meta: {
       title: 'TITLE.HELP',
       description: 'DESCRIPTION.HELP',
-      layout: 'default',
-    },
-  },
-  {
-    name: 'HelpDefault',
-    path: 'help/:article(.*)',
-    component: () => import('~/pages/Article/HelpDefault.vue'),
-    meta: {
-      title: '',
-      description: '',
-      layout: 'article',
+      layout: 'help',
     },
   },
 ]

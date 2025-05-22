@@ -23,3 +23,7 @@ export const getOffsetTop = (el: HTMLElement) => {
 
   return offsetTop
 }
+
+export const formatRoutePath = (path: string) => {
+  return path.replace(/\/en/, '')
+}

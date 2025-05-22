@@ -1,76 +1,150 @@
 <script lang="ts" setup>
-import { formatDateByLocale } from '@/shared/utils/tools'
+import { kebabCase } from 'lodash-es'
+import type { NavigationItem } from '~/components/VMenu/type'
+import { formatDateByLocale } from '~/shared/utils/tools'
+import { useExtraLocaleRoute } from '~/composables/localeRoute'
+
+import { _primary } from '#tailwind-config/theme/colors'
 
 const { locale } = useI18n()
 const config = useRuntimeConfig()
+const { localeRouteMap } = useExtraLocaleRoute()
 
-const { fetchList, helps } = useHelp()
-const formatPath = (path: string) => {
-  return path.replace(/\/en/, '')
+const route = useRoute()
+const { fetchHelpNavigation, firstNavItem, helpsNavigations, flatNavigations, markdownPath } = useHelp()
+
+await fetchHelpNavigation()
+
+const [{ data: page }, { data: surrounds }] = await Promise.all([
+  useAsyncData(`${kebabCase(markdownPath.value)}-page`, () => queryCollection('help').path(markdownPath.value).first()),
+  useAsyncData(`${kebabCase(markdownPath.value)}-surround`, () => {
+    return queryCollectionItemSurroundings('help', markdownPath.value, {
+      fields: ['description'],
+    }).where('extension', '=', 'md')
+  }),
+])
+
+const selectedKeys = useState<string[]>('selectedKeys', () => [])
+const openKeys = useState<string[]>('openKeys', () => [])
+
+const handleClick = (item: NavigationItem) => {
+  navigateTo(formatRoutePath(item.key as string))
 }
 
-await fetchList()
+const updateSelectedKeys = () => {
+  const menuItem = flatNavigations.value.find(item => item && item.key && (item.key as string).includes(route.path))
+
+  if (menuItem) {
+    selectedKeys.value = [menuItem.key]
+    openKeys.value = Array.from(menuItem.parent ? new Set([...openKeys.value, menuItem.parent.keyPath]) : openKeys.value)
+  }
+}
+
+if (!page.value) {
+  if (firstNavItem.value) {
+    navigateTo(formatRoutePath(firstNavItem.value.key))
+  }
+}
+else {
+  const title = `${config.public.appName} - ${page.value.title}`
+  const description = page.value.description
+
+  updateSelectedKeys()
+
+  useSeoMeta({
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title,
+    twitterDescription: description,
+  })
+}
 </script>
 
 <template>
-  <div>
-    <div class="relative">
-      <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col py-20">
-        <div class="text-center">
-          <h1 class="text-5xl leading-[1.5] font-bold">
-            <span class="gradient-text">
-              {{ config.public.appName }}
-            </span>
-            {{ $t('CONTENT.HELP_CENTER') }}
-          </h1>
-          <div class="text-xl/8  text-balance mt-6 text-gray-500">
-            {{ $t('CONTENT.HELP_CENTER_DESCRIPTION') }}
+  <div class="grid grid-cols-10 gap-10">
+    <div class="overflow-y-auto max-h-[calc(100vh-80px)] sticky top-[80px] col-span-2">
+      <VMenu
+        v-model:open-keys="openKeys"
+        v-model:selected-keys="selectedKeys"
+        :items="helpsNavigations"
+        @click="handleClick"
+      />
+    </div>
+
+    <main class="col-span-8">
+      <div
+        v-if="page?.body && surrounds"
+        class="grid grid-cols-10 gap-10"
+      >
+        <div class="col-span-8 mt-8 pb-24">
+          <div class="text-sm font-semibold text-primary gap-1.5 flex flex-col gap-y-8 items-start">
+            <div>
+              <ABreadcrumb>
+                <ABreadcrumbItem>
+                  <NuxtLink :to="localeRouteMap.help">
+                    {{ $t('CONTENT.HELP_CENTER') }}
+                  </NuxtLink>
+                </ABreadcrumbItem>
+
+                <ABreadcrumbItem :style="{ color: _primary[400] }">
+                  {{ page.title }}
+                </ABreadcrumbItem>
+              </ABreadcrumb>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center space-x-2">
+                <span>Release</span>
+                <span>·</span>
+                <time>{{ formatDateByLocale(locale, page.date) }}</time>
+              </div>
+
+              <div>
+                <div class="flex items-center">
+                  <h1 class="text-3xl text-pretty font-bold">
+                    {{ page.title }}
+                  </h1>
+                </div>
+                <div class="text-lg text-pretty mt-4">
+                  {{ page.description }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-12">
+            <article class="markdown-body">
+              <ContentRenderer
+                :value="page"
+              />
+            </article>
+
+            <div>
+              <NuxtLink
+                :to="localeRouteMap.help"
+                class="flex items-center gap-2 text-primary-400"
+              >
+                <i class="fa-solid fa-arrow-left" />
+                <span>
+                  {{ $t('CONTENT.BACK_TO_HELP_CENTER') }}
+                </span>
+              </NuxtLink>
+            </div>
+
+            <VContentSurround :surround="surrounds" />
           </div>
         </div>
-      </div>
-    </div>
 
-    <div class="mt-8 pb-24">
-      <ul class="divide-y divide-gray-800">
-        <li
-          v-for="help in helps"
-          :key="help.id"
-          class="flex items-center py-3 gap-2"
-        >
-          <NuxtImg
-            :src="help.image"
-            width="64"
-            height="32"
-            class="rounded border border-gray-800 object-cover"
-            loading="lazy"
-            placeholder
+        <div class="col-span-2">
+          <VContentToc
+            v-if="page.body?.toc"
+            :toc="page.body.toc"
           />
-
-          <NuxtLink
-            :to="formatPath(help.path)"
-            class="font-medium text-nowrap flex-grow lg:flex-grow-0 text-xl"
-          >
-            {{ help.title }}
-          </NuxtLink>
-
-          <p class="text-gray-500 lg:block flex-grow truncate text-base">
-            {{ help.description }}
-          </p>
-
-          <span class="font-medium inline-flex items-center text-xs px-2 py-1 gap-1 bg-info/10 text-info ring-1 ring-primary-500 ring-inset rounded-full bg-primary-400/20">
-            {{ formatDateByLocale(locale, help.date) }}
-          </span>
-
-          <NuxtLink
-            :to="formatPath(help.path)"
-            class="rounded-md font-medium inline-flex items-center px-2.5 py-1.5 text-xs gap-1.5 text-primary-400 hover:text-white focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-primary-500"
-          >
-            <span>{{ $t('CONTENT.READ_MORE') }}</span>
-            <i class="fa-solid fa-arrow-right" />
-          </NuxtLink>
-        </li>
-      </ul>
-    </div>
+        </div>
+      </div>
+    </main>
   </div>
 </template>
 

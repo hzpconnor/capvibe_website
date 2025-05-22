@@ -57,6 +57,10 @@ export const useExtraAppConfig = createGlobalState(() => {
           handleSize: 8,
           handleLineWidth: 1,
         },
+        Menu: {
+          colorItemTextSelected: '#a855f7',
+          colorItemText: '#9ca3af',
+        },
       },
     },
   }

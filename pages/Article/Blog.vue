@@ -4,9 +4,6 @@ import { formatDateByLocale } from '~/shared/utils/tools'
 const config = useRuntimeConfig()
 const { locale } = useI18n()
 const { fetchList, articles } = useBlog()
-const formatPath = (path: string) => {
-  return path.replace(/\/en/, '')
-}
 
 await fetchList()
 </script>
@@ -52,7 +49,7 @@ await fetchList()
         </div>
         <div class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
           <NuxtLink
-            :to="formatPath(article.path)"
+            :to="formatRoutePath(article.path)"
             tabindex="-1"
             aria-label="Nuxt UI v3"
             class="focus:outline-none peer"

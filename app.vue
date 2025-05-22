@@ -66,7 +66,7 @@ watch(
     let title: string | undefined = undefined
     let description: string | undefined = undefined
 
-    if (route.name !== 'ArticleDefault' && route.name !== 'BlogDefault' && route.name !== 'HelpDefault') {
+    if (route.name !== 'ArticleDefault' && route.name !== 'BlogDefault' && route.name !== 'Help') {
       title = `${config.public.appName} - ${t(newTitle)}`
       description = t(newDescription)
     }

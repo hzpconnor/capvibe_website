@@ -136,7 +136,7 @@ onMounted(() => {
 .v-content-toc {
   position: sticky;
   top: 80px;
-  width: 280px;
+  max-width: 280px;
   max-height: calc(100vh - 80px);
   overflow-y: auto;
 }

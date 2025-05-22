@@ -23,7 +23,7 @@ export const useExtraLocaleRoute = () => {
       careers: localeRoute({ name: 'Careers' }),
       partners: localeRoute({ name: 'Partners' }),
       blog: localeRoute({ name: 'Blog' }),
-      help: localeRoute({ name: 'Help' }),
+      help: localeRoute({ name: 'Help', params: { article: '' } }),
     }
   })
 
