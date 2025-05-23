@@ -9,7 +9,14 @@
   "pages_build_output_dir": "./dist",
   "observability": {
     "enabled": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "capvibe_website",
+      "database_id": "7e55fb37-a227-4264-9a10-4ed237a79200"
+    }
+  ]
   /**
    * Smart Placement
    * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
