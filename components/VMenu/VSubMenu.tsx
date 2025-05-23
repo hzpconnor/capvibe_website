@@ -31,8 +31,6 @@ export const VSubMenu = defineComponent({
       const isOpen = !!props.openKeys.find(key => key.includes(item.keyPath))
       const isSelected = props.selectedKeys.includes(item.key)
 
-      console.log(item.keyPath, isOpen)
-
       const handleClick = () => {
         if (item.children) {
           emit('opened', item)

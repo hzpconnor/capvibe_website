@@ -1,4 +1,5 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
+import { asSitemapCollection } from '@nuxtjs/sitemap/content'
 
 const defaultSchema = z.object({
   image: z.string().editor({ input: 'media' }),
@@ -14,18 +15,18 @@ export default defineContentConfig({
   collections: {
     article: defineCollection({
       type: 'page',
-      source: 'en/article/**/*.md',
+      source: 'en/article/**',
       schema: defaultSchema,
     }),
-    blog: defineCollection({
+    blog: defineCollection(asSitemapCollection({
       type: 'page',
-      source: 'en/blog/**/*.md',
+      source: 'en/blog/**',
       schema: defaultSchema,
-    }),
-    help: defineCollection({
+    })),
+    help: defineCollection(asSitemapCollection({
       type: 'page',
       source: 'en/help/**',
       schema: helpSchema,
-    }),
+    })),
   },
 })

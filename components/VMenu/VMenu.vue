@@ -12,6 +12,7 @@ const emit = defineEmits<{
   (e: 'update:openKeys' | 'update:selectedKeys', key: string[]): void
   (e: 'click', item: NavigationItem): void
 }>()
+
 // [a, a-b, a-b-c, 'a-b-c-d', 'a-b-c-d-e']
 const handleOpened = (item: NavigationItem) => {
   const isOpened = !!props.openKeys.find(key => key.includes(item.keyPath))
@@ -33,36 +34,40 @@ const handleClick = (item: NavigationItem) => {
 }
 
 onMounted(() => {
-  const openKeys: string[] = []
-  props.openKeys.forEach((key) => {
-    const keyList = key.split('-')
-    keyList.pop()
+  // const openKeys: string[] = []
+  // props.openKeys.forEach((key) => {
+  //   const keyList = key.split('-')
+  //   keyList.pop()
 
-    if (!keyList.length) {
-      openKeys.push(key)
-      return
-    }
+  //   if (!keyList.length) {
+  //     openKeys.push(key)
+  //     return
+  //   }
 
-    while (keyList.length) {
-      openKeys.push(keyList.join('-'))
-      keyList.pop()
-    }
-  })
+  //   while (keyList.length) {
+  //     openKeys.push(keyList.join('-'))
+  //     keyList.pop()
+  //   }
+  // })
 
-  emit('update:openKeys', Array.from(new Set(openKeys)))
+  // emit('update:openKeys', Array.from(new Set([...openKeys, ...props.openKeys])))
 })
 </script>
 
 <template>
-  <div class="v-menu">
-    <VSubMenu
-      :items="items"
-      :open-keys="openKeys"
-      :selected-keys="selectedKeys"
-      @opened="handleOpened"
-      @selected="handleSelected"
-      @click="handleClick"
-    />
+  <div
+    class="v-menu"
+  >
+    <div>
+      <VSubMenu
+        :items="items"
+        :open-keys="openKeys"
+        :selected-keys="selectedKeys"
+        @opened="handleOpened"
+        @selected="handleSelected"
+        @click="handleClick"
+      />
+    </div>
   </div>
 </template>
 
@@ -119,9 +124,9 @@ onMounted(() => {
 
 .v-sub-menu__item-sub {
   @apply bg-gray-800/20;
-  overflow: hidden;
+  overflow-y: hidden;
   max-height: 0;
-  transition: max-height .2s cubic-bezier(.4,0,.2,1);
+  transition: max-height .4s cubic-bezier(.4,0,.2,1);
 }
 
 .v-sub-menu__label {
@@ -142,8 +147,7 @@ onMounted(() => {
 
 .v-sub-menu__li--opened {
   & > .v-sub-menu__item-sub {
-    overflow-y: auto;
-    max-height: 400px;
+    max-height: 5000px;
   }
 
   & > .v-sub-menu__menu-item {

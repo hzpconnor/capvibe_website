@@ -20,11 +20,13 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxtjs/tailwindcss',
     '@nuxtjs/sitemap',
+    // https://nuxtseo.com/docs/sitemap/guides/content
+    // Must be after @nuxtjs/sitemap
+    '@nuxt/content',
     '@nuxtjs/robots',
     'nuxt-og-image',
     'nuxt-schema-org',
     '@dargmuesli/nuxt-cookie-control',
-    '@nuxt/content',
     '@nuxt/image',
   ],
   devtools: { enabled: true },
@@ -176,13 +178,8 @@ export default defineNuxtConfig({
   },
   // sitemap.xml
   sitemap: {
-    urls: [
-      '/',
-      '/about',
-      '/careers',
-      '/partners',
-      '/blog',
-      '/help',
+    sources: [
+      '/api/__sitemap__/urls',
     ],
     excludeAppSources: true,
   },
