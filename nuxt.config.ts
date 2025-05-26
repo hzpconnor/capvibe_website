@@ -100,7 +100,7 @@ export default defineNuxtConfig({
               name: 'cleanupIds',
               params: {
                 remove: true,
-                minify: true,
+                minify: false,
               },
             },
             'removeXMLProcInst',

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import PriceSection from './PriceSection.vue'
 import FAQuestions from './FAQuestions.vue'
+import LinkInput from './LinkInput.client.vue'
 
 const videoUrls = {
   original: 'https://oss.capvibe.ai/systemFile/foreground/video_7460080133907565870.mp4',
@@ -30,13 +31,8 @@ const videoUrls = {
         <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
           {{ $t('FOREGROUND_HOME.DESCRIPTION') }}
         </p>
-        <div class="flex justify-center space-x-4">
-          <TryFree>
-            <button class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-500">
-              {{ $t('FOREGROUND_HOME.TRY_FREE') }}
-            </button>
-          </TryFree>
-        </div>
+
+        <LinkInput />
 
         <!-- Demo Video Grid -->
         <div class="mt-16 grid grid-cols-2 gap-4 max-w-4xl mx-auto">

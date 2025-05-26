@@ -139,6 +139,15 @@
         },
         "DISCLAIMER": "Credits are used for all features and services in Capvibe. Each action will consume a specific number of credits. Credits are valid for 180 days from the purchase date."
       }
+    },
+    "LINK_INPUT": {
+      "AI_CAPTION": "AI Captions",
+      "PLACEHOLDER": "Paste {platform} links here",
+      "TIK_TOK": "TikTok",
+      "INSTAGRAM": "Instagram",
+      "YOUTUBE": "YouTube",
+      "MODAL_DESCRIPTION": "We support videos from: {platforms} and more.",
+      "INVALID_URL": "Please enter a valid URL"
     }
   },
   "ABOUT": {
