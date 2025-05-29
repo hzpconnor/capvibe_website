@@ -414,6 +414,62 @@
       "SUBTITLE": "Join the Capvibe partner ecosystem and help shape the future of video content creation.",
       "CONTACT_BUTTON": "Contact Partnerships Team"
     }
+  },  
+  "VIDEO_COMPRESSOR": {
+    "HERO": {
+      "TITLE": "Video Compressor",
+      "DESCRIPTION": "World's best video compressor tool to reduce video file size without losing quality. Compress your videos for faster uploads, sharing, and storage."
+    },
+    "FILE_UPLOAD": {
+      "CHOOSE_FILES": "Choose Files",
+      "MAX_FILE_SIZE": "Max file size 1GB.",
+      "SIGN_UP_MORE": "Sign Up for more",
+      "TERMS_AGREEMENT": "By proceeding, you agree to our",
+      "TERMS_LINK": "Terms of Use"
+    },
+    "COMPRESS_OPTIONS": {
+      "TITLE": "Compress",
+      "MEDIUM": {
+        "LABEL": "Medium Compression",
+        "DESCRIPTION": "Balanced quality, size, and speed."
+      },
+      "HIGH": {
+        "LABEL": "High Quality",
+        "DESCRIPTION": "Maintains high video quality with minimal compression."
+      },
+      "LOW": {
+        "LABEL": "Maximum Compression", 
+        "DESCRIPTION": "Smallest file size with acceptable quality loss."
+      },
+      "CONFIRM_BUTTON": "Confirm"
+    },
+    "COMPRESS_RESULT": {
+      "COMPRESSING": "Compressing...",
+      "COMPLETE": "Compression Complete!",
+      "ORIGINAL": "ORIGINAL",
+      "COMPRESSED": "COMPRESSED",
+      "SMALLER": "Smaller",
+      "DOWNLOAD": "Download"
+    },
+    "FEATURES": {
+      "TITLE": "Why use Capvibe Video Compressor?",
+      "FAST_COMPRESSION": {
+        "TITLE": "Fast Compression",
+        "DESCRIPTION": "Compress your videos quickly with our optimized algorithms without sacrificing quality."
+      },
+      "MULTIPLE_FORMATS": {
+        "TITLE": "Multiple Formats",
+        "DESCRIPTION": "Support for all popular video formats including MP4, AVI, MOV, and more."
+      },
+      "SECURE_PROCESSING": {
+        "TITLE": "Secure Processing",
+        "DESCRIPTION": "Your videos are processed securely and deleted automatically after compression."
+      }
+    },
+    "CTA": {
+      "TITLE": "Compress your first video for free",
+      "BUTTON": "Get Started"
+    }
   },
   "CONTENT": {
     "BLOG": "Blog",
