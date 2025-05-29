@@ -72,6 +72,9 @@ importers:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.16(typescript@5.8.3))
     devDependencies:
+      '@babel/plugin-transform-typescript':
+        specifier: ^7.24.7
+        version: 7.27.1(@babel/core@7.27.3)
       '@cloudflare/workers-types':
         specifier: ^4.20250529.0
         version: 4.20250529.0
