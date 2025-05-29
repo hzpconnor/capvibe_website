@@ -23,9 +23,9 @@
         <div class="max-w-4xl mx-auto">
           <h2 class="text-3xl font-bold mb-8 text-center">
             {{ $t('VIDEO_COMPRESSOR.FEATURES.TITLE') }}
-          </h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+          </h2>          
+          <div class="grid md:grid-cols-3 gap-12">
+            <div class="bg-purple-900/5 rounded-xl p-6 hover:bg-purple-900/10 transition">
               <h3 class="text-xl font-bold mb-4 text-center">
                 {{ $t('VIDEO_COMPRESSOR.FEATURES.REDUCE_FILE_SIZE.TITLE') }}
               </h3>
@@ -33,7 +33,7 @@
                 {{ $t('VIDEO_COMPRESSOR.FEATURES.REDUCE_FILE_SIZE.DESCRIPTION') }}
               </p>
             </div>
-            <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+            <div class="bg-purple-900/5 rounded-xl p-6 hover:bg-purple-900/10 transition">
               <h3 class="text-xl font-bold mb-4 text-center">
                 {{ $t('VIDEO_COMPRESSOR.FEATURES.FAST_SECURE.TITLE') }}
               </h3>
@@ -41,7 +41,7 @@
                 {{ $t('VIDEO_COMPRESSOR.FEATURES.FAST_SECURE.DESCRIPTION') }}
               </p>
             </div>
-            <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+            <div class="bg-purple-900/5 rounded-xl p-6 hover:bg-purple-900/10 transition">
               <h3 class="text-xl font-bold mb-4 text-center">
                 {{ $t('VIDEO_COMPRESSOR.FEATURES.NO_WATERMARK.TITLE') }}
               </h3>
