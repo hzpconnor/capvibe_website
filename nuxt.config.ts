@@ -14,7 +14,7 @@ const googleTagScripts = process.env.NUXT_ENV === 'production' && process.env.NU
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    'nitro-cloudflare-dev',
+    // 'nitro-cloudflare-dev', // 暂时禁用以避免 Windows 兼容性问题
     '@nuxtjs/i18n',
     '@ant-design-vue/nuxt',
     '@vueuse/nuxt',

@@ -9,12 +9,11 @@
   "pages_build_output_dir": "./dist",
   "observability": {
     "enabled": true
-  },
-  "d1_databases": [
+  },  "d1_databases": [
     {
       "binding": "DB",
       "database_name": "capvibe_website",
-      "database_id": "7e55fb37-a227-4264-9a10-4ed237a79200"
+      "database_id": "c967f8b5-4b4c-4695-8362-e0d5d8277f6e"
     }
   ]
   /**
