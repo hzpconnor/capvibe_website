@@ -38,7 +38,7 @@
         },
         "VIDEO_COMPRESSOR": {
           "NAME": "Video Compressor",
-          "DESCRIPTION": "World's best video compressor tool to reduce video file size."
+          "DESCRIPTION": "World's best video compressor tool to reduce video file size"
         }
       }
     }
