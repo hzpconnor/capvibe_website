@@ -31,7 +31,7 @@
         "AI_VIDEO": {
           "NAME": "AI Video",
           "DESCRIPTION": "Create and edit videos with AI assistance"
-        },        
+        },
         "AI_VOICE": {
           "NAME": "AI Voice Generator",
           "DESCRIPTION": "Create natural-sounding voiceovers with AI technology"
@@ -414,7 +414,7 @@
       "SUBTITLE": "Join the Capvibe partner ecosystem and help shape the future of video content creation.",
       "CONTACT_BUTTON": "Contact Partnerships Team"
     }
-  },  
+  },
   "VIDEO_COMPRESSOR": {
     "HERO": {
       "TITLE": "Video Compressor",
@@ -430,16 +430,16 @@
     "COMPRESS_OPTIONS": {
       "TITLE": "Compress",
       "MEDIUM": {
-        "LABEL": "Medium Compression",
+        "LABEL": "Medium",
         "DESCRIPTION": "Balanced quality, size, and speed."
       },
       "HIGH": {
-        "LABEL": "High Quality",
-        "DESCRIPTION": "Maintains high video quality with minimal compression."
+        "LABEL": "High",
+        "DESCRIPTION": "Sharper image, larger file, and a slower process."
       },
       "LOW": {
-        "LABEL": "Maximum Compression", 
-        "DESCRIPTION": "Smallest file size with acceptable quality loss."
+        "LABEL": "Low",
+        "DESCRIPTION": "Fastest process, smallest file, lowest quality. Great for messages."
       },
       "CONFIRM_BUTTON": "Confirm"
     },
@@ -453,17 +453,17 @@
     },
     "FEATURES": {
       "TITLE": "Why use Capvibe Video Compressor?",
-      "FAST_COMPRESSION": {
-        "TITLE": "Fast Compression",
-        "DESCRIPTION": "Compress your videos quickly with our optimized algorithms without sacrificing quality."
+      "REDUCE_FILE_SIZE": {
+        "TITLE": "Reduce File Size",
+        "DESCRIPTION": "Shrink your video files by up to 90% for easier sharing and storage, with minimal quality loss."
       },
-      "MULTIPLE_FORMATS": {
-        "TITLE": "Multiple Formats",
-        "DESCRIPTION": "Support for all popular video formats including MP4, AVI, MOV, and more."
+      "FAST_SECURE": {
+        "TITLE": "Fast & Secure",
+        "DESCRIPTION": "Compress videos quickly in the cloud. Your files are safe and private, never shared with third parties."
       },
-      "SECURE_PROCESSING": {
-        "TITLE": "Secure Processing",
-        "DESCRIPTION": "Your videos are processed securely and deleted automatically after compression."
+      "NO_WATERMARK": {
+        "TITLE": "No Watermark",
+        "DESCRIPTION": "Enjoy watermark-free compressed videos, perfect for professional and personal use."
       }
     },
     "CTA": {
