@@ -20,7 +20,7 @@ const freeAiTools = computed<LinkItem[]>(() => {
       name: t('FOREGROUND.FREE_AI_TOOLS.TOOLS.VIDEO_COMPRESSOR.NAME'),
       description: t('FOREGROUND.FREE_AI_TOOLS.TOOLS.VIDEO_COMPRESSOR.DESCRIPTION'),
       icon: 'ai-video',
-      link: '#',
+      link: localeRouteMap.value.videoCompresser,
     },
     {
       name: t('FOREGROUND.FREE_AI_TOOLS.TOOLS.AI_AVATAR.NAME'),

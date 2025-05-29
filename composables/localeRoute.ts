@@ -24,6 +24,7 @@ export const useExtraLocaleRoute = () => {
       partners: localeRoute({ name: 'Partners' }),
       blog: localeRoute({ name: 'Blog' }),
       help: localeRoute({ name: 'Help', params: { article: '' } }),
+      videoCompresser: localeRoute({ name: 'VideoCompresser' }),
     }
   })
 

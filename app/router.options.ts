@@ -98,6 +98,16 @@ export default {
             layout: 'default',
           },
         },
+        {
+          name: 'VideoCompresser',
+          path: 'videoCompresser',
+          component: () => import('~/pages/AiTools/VideoCompresser.vue'),
+          meta: {
+            title: 'TITLE.VIDEOCOMPRESSER',
+            description: 'DESCRIPTION.VIDEOCOMPRESSER',
+            layout: 'default',
+          },
+        },
         ...articleRoutes,
       ],
     },
