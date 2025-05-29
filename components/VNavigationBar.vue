@@ -84,47 +84,27 @@ const resources = computed<LinkItem[]>(() => {
     <div class="container mx-auto px-6 py-4">
       <div class="flex justify-between items-center">
         <div class="flex items-center space-x-8">
-          <NuxtLink
-            :to="localeRouteMap.home"
-            class="focus-visible:outline-none"
-          >
-            <VSvgImage
-              name="CapvibeTitle"
-              class="w-[160px]"
-            />
+          <NuxtLink :to="localeRouteMap.home" class="focus-visible:outline-none">
+            <VSvgImage name="CapvibeTitle" class="w-[160px]" />
           </NuxtLink>
 
           <div class="hidden md:flex space-x-6">
-            <NuxtLink
-              :to="localeRoute({ name: 'Home', hash: '#features' })"
-              class="text-gray-300 hover:text-white"
-            >
+            <NuxtLink :to="localeRoute({ name: 'Home', hash: '#features' })" class="text-gray-300 hover:text-white">
               {{ $t('FOREGROUND.FEATURES') }}
             </NuxtLink>
 
             <ADropdown placement="bottom">
               <div class="text-gray-300 hover:text-white flex items-center cursor-pointer">
                 {{ $t('FOREGROUND.FREE_AI_TOOLS.TITLE') }}
-                <VSvgIcon
-                  name="arrow-down"
-                  class="w-4 h-4 ml-1"
-                />
+                <VSvgIcon name="arrow-down" class="w-4 h-4 ml-1" />
               </div>
 
               <template #overlay>
                 <div class="dropdown-content">
                   <div class="dropdown-grid">
-                    <NuxtLink
-                      v-for="tool in freeAiTools"
-                      :key="tool.name"
-                      :to="tool.link"
-                      class="dropdown-item"
-                    >
+                    <NuxtLink v-for="tool in freeAiTools" :key="tool.name" :to="tool.link" class="dropdown-item">
                       <div class="dropdown-icon">
-                        <VSvgIcon
-                          :name="tool.icon"
-                          class="w-5 h-5"
-                        />
+                        <VSvgIcon :name="tool.icon" class="w-5 h-5" />
                       </div>
                       <div class="dropdown-text">
                         <h4>{{ tool.name }}</h4>
@@ -134,15 +114,9 @@ const resources = computed<LinkItem[]>(() => {
                   </div>
 
                   <div class="mt-4 px-4">
-                    <a
-                      href="#"
-                      class="text-sm text-purple-400 hover:text-purple-300 flex items-center"
-                    >
+                    <a href="#" class="text-sm text-purple-400 hover:text-purple-300 flex items-center">
                       <span>{{ $t('FOREGROUND.FREE_AI_TOOLS.VIEW_ALL') }}</span>
-                      <VSvgIcon
-                        name="arrow-right"
-                        class="w-4 h-4 ml-1"
-                      />
+                      <VSvgIcon name="arrow-right" class="w-4 h-4 ml-1" />
                     </a>
                   </div>
                 </div>
@@ -152,27 +126,17 @@ const resources = computed<LinkItem[]>(() => {
             <ADropdown placement="bottom">
               <div class="text-gray-300 hover:text-white flex items-center cursor-pointer">
                 Resources
-                <VSvgIcon
-                  name="arrow-down"
-                  class="w-4 h-4 ml-1"
-                />
+                <VSvgIcon name="arrow-down" class="w-4 h-4 ml-1" />
               </div>
 
               <template #overlay>
                 <div class="dropdown-content">
                   <div class="dropdown-grid">
                     <!-- Left Column -->
-                    <NuxtLink
-                      v-for="resource in resources"
-                      :key="resource.name"
-                      :to="resource.link"
-                      class="dropdown-item"
-                    >
+                    <NuxtLink v-for="resource in resources" :key="resource.name" :to="resource.link"
+                      class="dropdown-item">
                       <div class="dropdown-icon">
-                        <VSvgIcon
-                          :name="resource.icon"
-                          class="w-5 h-5"
-                        />
+                        <VSvgIcon :name="resource.icon" class="w-5 h-5" />
                       </div>
                       <div class="dropdown-text">
                         <h4>{{ resource.name }}</h4>
@@ -184,10 +148,7 @@ const resources = computed<LinkItem[]>(() => {
               </template>
             </ADropdown>
 
-            <NuxtLink
-              :to="localeRoute({ name: 'Home', hash: '#pricing' })"
-              class="text-gray-300 hover:text-white"
-            >
+            <NuxtLink :to="localeRoute({ name: 'Home', hash: '#pricing' })" class="text-gray-300 hover:text-white">
               {{ $t('FOREGROUND.PRICING') }}
             </NuxtLink>
           </div>
@@ -195,27 +156,17 @@ const resources = computed<LinkItem[]>(() => {
 
         <div class="flex items-center space-x-4">
           <template v-if="!isLoggedIn">
-            <NuxtLink
-              :to="config.public.dashboardAppUrlMap.signIn"
-              external
-              class="text-gray-300 hover:text-white"
-            >
+            <NuxtLink :to="config.public.dashboardAppUrlMap.signIn" external class="text-gray-300 hover:text-white">
               {{ $t('FOREGROUND.SIGN_IN') }}
             </NuxtLink>
-            <NuxtLink
-              :to="config.public.dashboardAppUrlMap.signUp"
-              external
-              class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-500"
-            >
+            <NuxtLink :to="config.public.dashboardAppUrlMap.signUp" external
+              class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-500">
               {{ $t('FOREGROUND.SIGN_UP') }}
             </NuxtLink>
           </template>
           <template v-else>
-            <NuxtLink
-              :to="config.public.dashboardAppUrlMap.dashboardHome"
-              external
-              class="text-gray-300 hover:text-white"
-            >
+            <NuxtLink :to="config.public.dashboardAppUrlMap.dashboardHome" external
+              class="text-gray-300 hover:text-white">
               {{ $t('FOREGROUND.MY_DASHBOARD') }}
             </NuxtLink>
           </template>
@@ -239,6 +190,7 @@ const resources = computed<LinkItem[]>(() => {
   border-radius: 0.5rem;
   transition: all 0.2s;
   text-decoration: none;
+
   &:hover {
     background-color: rgba(255, 255, 255, 0.05);
   }
