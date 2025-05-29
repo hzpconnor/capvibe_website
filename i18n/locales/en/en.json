@@ -31,10 +31,14 @@
         "AI_VIDEO": {
           "NAME": "AI Video",
           "DESCRIPTION": "Create and edit videos with AI assistance"
-        },
+        },        
         "AI_VOICE": {
           "NAME": "AI Voice Generator",
           "DESCRIPTION": "Create natural-sounding voiceovers with AI technology"
+        },
+        "VIDEO_COMPRESSOR": {
+          "NAME": "Video Compressor",
+          "DESCRIPTION": "World's best video compressor tool to reduce video file size."
         }
       }
     }
