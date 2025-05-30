@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Compressor - Capvibe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0A0A0A',
+                        'dark-gray': '#1A1A1A',
+                        purple: {
+                            light: '#c084fc',
+                            DEFAULT: '#a855f7',
+                            dark: '#9333ea',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Compress card style overrides */
+        .compress-card {
+            background: #fff;
+            border: 2px solid #e5e7eb !important;
+            color: #1a1a1a;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .compress-card.selected {
+            border-color: #a855f7 !important;
+            background: #f3e8ff !important;
+        }
+        .compress-radio {
+            border-color: #a855f7;
+        }
+        .compress-radio-dot {
+            background: #a855f7;
+        }
+        .compress-label-main {
+            color: #1a1a1a;
+        }
+        .compress-label-desc {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-black text-white">
+    <!-- Navigation (copied from index.html) -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="text-2xl font-bold">Capvibe</a>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="/index.html#features" class="text-gray-300 hover:text-white">Features</a>
+                        <a href="/ai-tools.html" class="text-gray-300 hover:text-white">Free AI Tools</a>
+                        <a href="/index.html#resources" class="text-gray-300 hover:text-white">Resources</a>
+                        <a href="/index.html#pricing" class="text-gray-300 hover:text-white">Pricing</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/login.html" class="text-gray-300 hover:text-white">Sign In</a>
+                    <a href="/signup.html" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-500">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                <span class="gradient-text">Video Compressor</span>
+            </h1>
+            <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+                World's best video compressor tool to reduce video file size without losing quality. Compress your videos for faster uploads, sharing, and storage.
+            </p>
+
+    </section>
+
+    <!-- File Upload Section -->
+    <section class="max-w-2xl mx-auto px-4 mb-10">
+        <div id="dropzone" class="border-2 border-dashed border-purple-300 bg-purple-100/30 rounded-2xl p-8 flex flex-col items-center justify-center relative transition hover:border-purple-400">
+            <label for="fileInput" class="cursor-pointer flex flex-col items-center w-full">
+                <button id="chooseFileBtn" type="button" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold text-xl px-10 py-4 rounded-lg shadow-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-400 w-full max-w-xs justify-center">
+                    <i class="fa-solid fa-file-arrow-up text-2xl"></i>
+                    <span id="chooseFileText">Choose Files</span>
+                    <i class="fa-solid fa-chevron-down ml-2 text-base"></i>
+                </button>
+                <input id="fileInput" type="file" accept="video/*" class="hidden" />
+                <div id="fileNameDisplay" class="mt-3 text-purple-400 text-base font-medium hidden w-full text-center truncate"></div>
+                <div id="fileSizeDisplay" class="text-gray-400 text-sm hidden w-full text-center"></div>
+            </label>
+            <div id="fileInfo" class="mt-4 text-gray-700 text-base font-medium hidden"></div>
+            <div class="mt-2 text-gray-500 text-sm">
+                Max file size 1GB. <a href="/signup.html" class="text-purple-600 hover:underline">Sign Up</a> for more
+            </div>
+            <div class="mt-1 text-xs text-gray-400">
+                By proceeding, you agree to our <a href="/terms.html" class="underline hover:text-purple-400">Terms of Use</a>.
+            </div>
+        </div>
+    </section>
+
+    <!-- Compress Option Section -->
+    <section class="max-w-2xl mx-auto px-4 mb-16">
+        <div class="bg-white/90 rounded-2xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Compress</h2>
+            <div id="compressOptions" class="flex flex-col gap-4">
+                <label class="compress-card rounded-2xl cursor-pointer transition-all p-5 group" id="option-medium">
+                    <div class="flex items-center gap-4">
+                        <span class="relative flex items-center justify-center h-6 w-6">
+                            <input type="radio" name="compressLevel" value="medium" class="peer opacity-0 absolute h-6 w-6" checked>
+                            <span class="h-6 w-6 rounded-full border-2 border-gray-400 flex items-center justify-center compress-radio">
+                                <span class="dot rounded-full h-3 w-3 opacity-0 peer-checked:opacity-100 transition compress-radio-dot"></span>
+                            </span>
+                        </span>
+                        <span class="text-lg font-semibold compress-label-main">Medium</span>
+                    </div>
+                    <div class="ml-10 compress-label-desc text-base">Balanced quality, size, and speed.</div>
+                </label>
+                <label class="compress-card rounded-2xl cursor-pointer transition-all p-5 group" id="option-high">
+                    <div class="flex items-center gap-4">
+                        <span class="relative flex items-center justify-center h-6 w-6">
+                            <input type="radio" name="compressLevel" value="high" class="peer opacity-0 absolute h-6 w-6">
+                            <span class="h-6 w-6 rounded-full border-2 border-gray-400 flex items-center justify-center compress-radio">
+                                <span class="dot rounded-full h-3 w-3 opacity-0 peer-checked:opacity-100 transition compress-radio-dot"></span>
+                            </span>
+                        </span>
+                        <span class="text-lg font-semibold compress-label-main">High</span>
+                    </div>
+                    <div class="ml-10 compress-label-desc text-base">Sharper image, larger file, and a slower process.</div>
+                </label>
+                <label class="compress-card rounded-2xl cursor-pointer transition-all p-5 group" id="option-low">
+                    <div class="flex items-center gap-4">
+                        <span class="relative flex items-center justify-center h-6 w-6">
+                            <input type="radio" name="compressLevel" value="low" class="peer opacity-0 absolute h-6 w-6">
+                            <span class="h-6 w-6 rounded-full border-2 border-gray-400 flex items-center justify-center compress-radio">
+                                <span class="dot rounded-full h-3 w-3 opacity-0 peer-checked:opacity-100 transition compress-radio-dot"></span>
+                            </span>
+                        </span>
+                        <span class="text-lg font-semibold compress-label-main">Low</span>
+                    </div>
+                    <div class="ml-10 compress-label-desc text-base">Fastest process, smallest file, lowest quality. Great for messages.</div>
+                </label>
+            </div>
+            <div class="flex justify-center mt-8">
+                <button id="compressConfirmBtn" class="bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">Confirm</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- compress result section -->
+    <section id="compressResultSection" class="hidden max-w-4xl mx-auto px-4 mb-20 flex flex-col items-center">
+        <!-- 进度条区域 -->
+        <div class="w-full max-w-2xl flex flex-col items-center mb-8">
+            <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+                <div id="compressProgressBar" class="h-4 bg-purple-500 rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <div id="compressProgressText" class="mt-2 text-base text-gray-700 font-semibold text-center">Compressing... 0%</div>
+        </div>
+        <div class="flex flex-col md:flex-row gap-10 w-full max-w-4xl justify-center items-center">
+            <div class="bg-white rounded-[2.5rem] p-12 flex flex-col items-center w-[340px] h-[220px]">
+                <div class="text-lg font-semibold text-gray-400 mb-2 tracking-widest">ORIGINAL</div>
+                <div class="text-5xl font-extrabold text-[#101828]">2.7 MB</div>
+            </div>
+            <div class="bg-white rounded-[2.5rem] p-12 flex flex-col items-center w-[340px] h-[220px]">
+                <div class="text-lg font-semibold text-gray-400 mb-2 tracking-widest">COMPRESSED</div>
+                <div id="compressedSize" class="text-5xl font-extrabold text-[#101828]">-.- MB</div>
+                <div id="compressedPercent" class="mt-6 px-6 py-2 rounded-full bg-lime-200 text-lime-800 text-xl font-bold">--% Smaller</div>
+            </div>
+        </div>
+        <div class="flex justify-center mt-10 w-full">
+            <a id="downloadBtn" href="#" download class="bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold px-10 py-4 rounded-full shadow-lg transition hidden">Download</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-900/30">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16">Why use Capvibe Video Compressor?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+                    <h3 class="text-xl font-bold mb-4">Reduce File Size</h3>
+                    <p class="text-gray-400">Shrink your video files by up to 90% for easier sharing and storage, with minimal quality loss.</p>
+                </div>
+                <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+                    <h3 class="text-xl font-bold mb-4">Fast & Secure</h3>
+                    <p class="text-gray-400">Compress videos quickly in the cloud. Your files are safe and private, never shared with third parties.</p>
+                </div>
+                <div class="bg-purple-900/10 rounded-xl p-6 hover:bg-purple-900/20 transition">
+                    <h3 class="text-xl font-bold mb-4">No Watermark</h3>
+                    <p class="text-gray-400">Enjoy watermark-free compressed videos, perfect for professional and personal use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-8">Compress your first video for free</h2>
+            <a href="/signup.html" class="inline-block bg-purple-600 text-white px-8 py-4 rounded-lg hover:bg-purple-500">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer (copied from index.html) -->
+    <footer class="py-20 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="/careers.html" class="text-gray-400 hover:text-white">Careers</a></li>
+                        <li><a href="mailto:press@capvibe.ai" class="text-gray-400 hover:text-white">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Video Editor</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Add Music To Video</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Add Subtitles To Video</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Add Text To Video</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Audio To Text</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Auto Subtitle Generator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video Caption Generator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video Compressor</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video Converter</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video To Text</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video Translator</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">AI Tools</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">AI Avatar</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">AI Image Generator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">AI Video</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">AI Voice Generator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Eye Contact AI</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Remove Background Noise From Audio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Remove Background Noise From Video</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Text To Speech</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Video Background Remover</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Voice Dubber</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Help Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/terms.html" class="text-gray-400 hover:text-white">Terms</a></li>
+                        <li><a href="/privacy.html" class="text-gray-400 hover:text-white">Privacy</a></li>
+                        <li><a href="/cookies.html" class="text-gray-400 hover:text-white">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-800 flex justify-between items-center">
+                <p class="text-gray-400">&copy; 2025 Capvibe. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // File input logic
+    const fileInput = document.getElementById('fileInput');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const fileSizeDisplay = document.getElementById('fileSizeDisplay');
+    const chooseFileText = document.getElementById('chooseFileText');
+    const dropzone = document.getElementById('dropzone');
+
+    fileInput.addEventListener('change', function() {
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            let name = file.name;
+            if (name.length > 28) name = name.slice(0, 12) + '...' + name.slice(-12);
+            chooseFileText.textContent = name;
+            fileNameDisplay.textContent = file.name;
+            fileNameDisplay.classList.remove('hidden');
+            fileSizeDisplay.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+            fileSizeDisplay.classList.remove('hidden');
+        } else {
+            chooseFileText.textContent = 'Choose Files';
+            fileNameDisplay.classList.add('hidden');
+            fileSizeDisplay.classList.add('hidden');
+        }
+    });
+
+    // Drag & drop logic
+    dropzone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropzone.classList.add('border-purple-500', 'bg-purple-200/40');
+    });
+    dropzone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('border-purple-500', 'bg-purple-200/40');
+    });
+    dropzone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('border-purple-500', 'bg-purple-200/40');
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        }
+    });
+
+    // Compress option card highlight logic
+    const compressOptions = document.getElementById('compressOptions');
+    compressOptions.addEventListener('change', function(e) {
+        if (e.target.name === 'compressLevel') {
+            ['medium', 'high', 'low'].forEach(level => {
+                const card = document.getElementById(`option-${level}`);
+                if (e.target.value === level) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+        }
+    });
+    // 初始高亮
+    document.getElementById('option-medium').classList.add('selected');
+
+    // 动画JS
+    function animateCompression() {
+        const progressBar = document.getElementById('compressProgressBar');
+        const progressText = document.getElementById('compressProgressText');
+        const compressedSize = document.getElementById('compressedSize');
+        const compressedPercent = document.getElementById('compressedPercent');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let progress = 0;
+        let interval = setInterval(() => {
+            progress += 1;
+            if (progress > 100) progress = 100;
+            progressBar.style.width = progress + '%';
+            progressText.textContent = progress < 100 ? `Compressing... ${progress}%` : 'Compression Complete!';
+            // 动态数值
+            // 0%: 2.7MB/0%，80%:2.1MB/23%，100%:2.0MB/26%
+            let size = 2.7 - (0.7 * (progress / 100));
+            if (progress < 100) {
+                let percent = Math.round((1 - size / 2.7) * 100);
+                compressedSize.textContent = size.toFixed(1) + ' MB';
+                compressedPercent.textContent = `${percent}% Smaller`;
+            } else {
+                compressedSize.textContent = '2.0 MB';
+                compressedPercent.textContent = '26% Smaller';
+                downloadBtn.classList.remove('hidden');
+                clearInterval(interval);
+            }
+        }, 20);
+    }
+    // 只在结果区首次显示时触发动画
+    let compressAnimated = false;
+    document.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'compressConfirmBtn') {
+            document.getElementById('compressResultSection').classList.remove('hidden');
+            if (!compressAnimated) {
+                animateCompression();
+                compressAnimated = true;
+            }
+        }
+    });
+
+    // 文件选择按钮点击触发input
+    const chooseFileBtn = document.getElementById('chooseFileBtn');
+    chooseFileBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        fileInput.click();
+    });
+    </script>
+</body>
+</html> 
