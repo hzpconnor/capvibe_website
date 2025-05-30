@@ -20,7 +20,7 @@ onMounted(() => {
   const dropzone = document.getElementById('dropzone') as HTMLElement;
 
   if (fileInput) {
-    fileInput.addEventListener('change', function() {
+    fileInput.addEventListener('change', function () {
       if (fileInput.files && fileInput.files.length > 0) {
         const file = fileInput.files[0];
         let name = file.name;
@@ -44,15 +44,15 @@ onMounted(() => {
 
   // Drag & drop logic
   if (dropzone) {
-    dropzone.addEventListener('dragover', function(e) {
+    dropzone.addEventListener('dragover', function (e) {
       e.preventDefault();
       dropzone.classList.add('border-purple-500', 'bg-purple-200/40');
     });
-    dropzone.addEventListener('dragleave', function(e) {
+    dropzone.addEventListener('dragleave', function (e) {
       e.preventDefault();
       dropzone.classList.remove('border-purple-500', 'bg-purple-200/40');
     });
-    dropzone.addEventListener('drop', function(e) {
+    dropzone.addEventListener('drop', function (e) {
       e.preventDefault();
       dropzone.classList.remove('border-purple-500', 'bg-purple-200/40');
       if (e.dataTransfer && e.dataTransfer.files.length > 0 && fileInput) {
@@ -64,7 +64,7 @@ onMounted(() => {
   // Compress option card highlight logic
   const compressOptions = document.getElementById('compressOptions');
   if (compressOptions) {
-    compressOptions.addEventListener('change', function(e) {
+    compressOptions.addEventListener('change', function (e) {
       const target = e.target as HTMLInputElement;
       if (target.name === 'compressLevel') {
         ['medium', 'high', 'low'].forEach(level => {
@@ -93,7 +93,7 @@ onMounted(() => {
   // 文件选择按钮点击触发input
   const chooseFileBtn = document.getElementById('chooseFileBtn');
   if (chooseFileBtn && fileInput) {
-    chooseFileBtn.addEventListener('click', function(e) {
+    chooseFileBtn.addEventListener('click', function (e) {
       e.preventDefault();
       fileInput.click();
     });
@@ -113,18 +113,21 @@ onMounted(() => {
           {{ $t('VIDEO_COMPRESSOR.HERO.DESCRIPTION') }}
         </p>
       </div>
-    </section>   
+    </section>
     <!-- File Upload Section -->
     <section class="max-w-2xl mx-auto px-4 mb-10">
-      <div id="dropzone" class="border-2 border-dashed border-purple-300 bg-purple-100/30 rounded-2xl p-8 flex flex-col items-center justify-center relative transition hover:border-purple-400">
+      <div id="dropzone"
+        class="border-2 border-dashed border-purple-300 bg-purple-100/30 rounded-2xl p-8 flex flex-col items-center justify-center relative transition hover:border-purple-400">
         <label for="fileInput" class="cursor-pointer flex flex-col items-center w-full">
-          <button id="chooseFileBtn" type="button" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold text-xl px-10 py-4 rounded-lg shadow-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-400 w-full max-w-xs justify-center">
+          <button id="chooseFileBtn" type="button"
+            class="bg-purple-500 hover:bg-purple-600 text-white font-semibold text-xl px-10 py-4 rounded-lg shadow-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-400 w-full max-w-xs justify-center">
             <i class="fa-solid fa-file-arrow-up text-2xl"></i>
             <span id="chooseFileText">Choose Files</span>
             <i class="fa-solid fa-chevron-down ml-2 text-base"></i>
           </button>
           <input id="fileInput" type="file" accept="video/*" class="hidden" />
-          <div id="fileNameDisplay" class="mt-3 text-purple-400 text-base font-medium hidden w-full text-center truncate"></div>
+          <div id="fileNameDisplay"
+            class="mt-3 text-purple-400 text-base font-medium hidden w-full text-center truncate"></div>
           <div id="fileSizeDisplay" class="text-gray-400 text-sm hidden w-full text-center"></div>
         </label>
         <div id="fileInfo" class="mt-4 text-gray-700 text-base font-medium hidden"></div>
@@ -132,7 +135,8 @@ onMounted(() => {
           Max file size 1GB. <a href="/signup.html" class="text-purple-600 hover:underline">Sign Up</a> for more
         </div>
         <div class="mt-1 text-xs text-gray-400">
-          By proceeding, you agree to our <a href="/terms.html" class="underline hover:text-purple-400">Terms of Use</a>.
+          By proceeding, you agree to our <a href="/terms.html" class="underline hover:text-purple-400">Terms of
+            Use</a>.
         </div>
       </div>
     </section>
@@ -140,31 +144,42 @@ onMounted(() => {
     <!-- Compress Option Section -->
     <section class="max-w-2xl mx-auto px-4 mb-16">
       <div class="bg-white/90 rounded-2xl shadow-lg p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-6">Compress</h2>        <div id="compressOptions" class="flex flex-col gap-4">
-          <label class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50" id="option-medium">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Compress</h2>
+        <div id="compressOptions" class="flex flex-col gap-4">
+          <label
+            class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
+            id="option-medium">
             <div class="flex items-center gap-4">
-              <input type="radio" name="compressLevel" value="medium" class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" checked />
+              <input type="radio" name="compressLevel" value="medium"
+                class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" checked />
               <span class="text-xl font-semibold text-gray-900">Medium Compression</span>
             </div>
             <div class="ml-10 text-gray-600 text-base">Balanced quality, size, and speed.</div>
           </label>
-          <label class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50" id="option-high">
+          <label
+            class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
+            id="option-high">
             <div class="flex items-center gap-4">
-              <input type="radio" name="compressLevel" value="high" class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
+              <input type="radio" name="compressLevel" value="high"
+                class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
               <span class="text-xl font-semibold text-gray-900">High Compression</span>
             </div>
             <div class="ml-10 text-gray-600 text-base">Maximum file size reduction with good quality.</div>
           </label>
-          <label class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50" id="option-low">
+          <label
+            class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
+            id="option-low">
             <div class="flex items-center gap-4">
-              <input type="radio" name="compressLevel" value="low" class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
+              <input type="radio" name="compressLevel" value="low"
+                class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
               <span class="text-xl font-semibold text-gray-900">Low Compression</span>
             </div>
             <div class="ml-10 text-gray-600 text-base">Preserve maximum quality with slight size reduction.</div>
           </label>
         </div>
         <div class="flex justify-center mt-8">
-          <button id="compressConfirmBtn" class="bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">Confirm</button>
+          <button id="compressConfirmBtn"
+            class="bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">Confirm</button>
         </div>
       </div>
     </section>
@@ -222,5 +237,4 @@ onMounted(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>
