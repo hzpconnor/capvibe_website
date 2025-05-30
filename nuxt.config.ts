@@ -91,6 +91,9 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    optimizeDeps: {
+      exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util']
+    },
     plugins: [
       svgLoader({
         defaultImport: 'component',
