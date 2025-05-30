@@ -36,3 +36,4 @@ logs
 # wrangler files
 .wrangler
 .dev.vars*
+pages/AiTools/FFmpegDemo.vue

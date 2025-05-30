@@ -26,6 +26,8 @@
   "dependencies": {
     "@ant-design-vue/nuxt": "1.4.6",
     "@dargmuesli/nuxt-cookie-control": "^9.0.2",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
     "@nuxt/content": "3.5.1",
     "@nuxt/image": "^1.10.0",
     "@nuxtjs/i18n": "9.5.4",

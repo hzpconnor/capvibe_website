@@ -1,5 +1,118 @@
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
+
+import { FFmpeg } from '@ffmpeg/ffmpeg'
+// 直接从主包导入类型，避免路径问题
+import type { LogEvent } from '@ffmpeg/ffmpeg'
+import { fetchFile, toBlobURL } from '@ffmpeg/util'
+
+const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm'
+
+// 响应式状态
+const isLoading = ref(true)
+const isCompressing = ref(false)
+const compressionProgress = ref(0)
+const uploadedFile = ref<File | null>(null)
+const compressedVideoUrl = ref('')
+const message = ref('Loading FFmpeg...')
+const originalSize = ref(0)
+const compressedSize = ref(0)
+
+// FFmpeg实例
+const ffmpeg = new FFmpeg()
+
+// 初始化FFmpeg
+async function initFFmpeg() {
+  try {
+    ffmpeg.on('log', ({ message: msg }: LogEvent) => {
+      console.log(msg)
+    })
+    
+    ffmpeg.on('progress', ({ progress }) => {
+      compressionProgress.value = Math.round(progress * 100)
+    })
+
+    await ffmpeg.load({
+      coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+      wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+      workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript')
+    })
+    
+    message.value = 'FFmpeg loaded successfully'
+    isLoading.value = false
+  } catch (error) {
+    message.value = `Error loading FFmpeg: ${error}`
+    isLoading.value = false
+  }
+}
+
+// 压缩视频
+async function compressVideo() {
+  if (!uploadedFile.value || isCompressing.value) return
+  
+  try {
+    isCompressing.value = true
+    compressionProgress.value = 0
+    message.value = 'Starting compression...'
+    
+    const fileName = uploadedFile.value.name
+    const outputName = `compressed_${fileName.replace(/\.[^/.]+$/, '')}.mp4`
+    
+    // 获取压缩级别
+    const compressLevel = (document.querySelector('input[name="compressLevel"]:checked') as HTMLInputElement)?.value || 'medium'
+    
+    // 根据压缩级别设置参数
+    let ffmpegArgs: string[]
+    switch (compressLevel) {
+      case 'low':
+        ffmpegArgs = ['-i', fileName, '-crf', '23', '-preset', 'ultrafast', outputName]
+        break
+      case 'high':
+        ffmpegArgs = ['-i', fileName, '-crf', '40', '-preset', 'ultrafast', outputName]
+        break
+      default: // medium
+        ffmpegArgs = ['-i', fileName, '-crf', '28', '-preset', 'ultrafast', outputName]
+    }
+    
+    // 记录原始文件大小
+    originalSize.value = uploadedFile.value.size
+    
+    // 写入文件到FFmpeg
+    await ffmpeg.writeFile(fileName, await fetchFile(uploadedFile.value))
+    
+    // 执行压缩
+    const startTime = Date.now()
+    await ffmpeg.exec(ffmpegArgs)
+    const duration = (Date.now() - startTime) / 1000
+      // 读取压缩后的文件
+    const data = await ffmpeg.readFile(outputName)
+    const blob = new Blob([data as Uint8Array], { type: 'video/mp4' })
+    compressedVideoUrl.value = URL.createObjectURL(blob)
+    compressedSize.value = blob.size
+    
+    // 清理临时文件
+    await ffmpeg.deleteFile(fileName)
+    await ffmpeg.deleteFile(outputName)
+    
+    const compressionRatio = ((originalSize.value - compressedSize.value) / originalSize.value * 100).toFixed(1)
+    message.value = `Compression completed in ${duration.toFixed(2)} seconds. Size reduced by ${compressionRatio}%`
+    
+    // 触发下载
+    const a = document.createElement('a')
+    a.href = compressedVideoUrl.value
+    a.download = outputName
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    
+  } catch (error) {
+    message.value = `Compression failed: ${error}`
+    console.error('Compression error:', error)
+  } finally {
+    isCompressing.value = false
+    compressionProgress.value = 0
+  }
+}
 
 // Add Font Awesome CSS
 useHead({
@@ -11,18 +124,21 @@ useHead({
   ]
 })
 
+// 初始化
 onMounted(() => {
+  initFFmpeg()
+  
   // File input logic
   const fileInput = document.getElementById('fileInput') as HTMLInputElement;
   const fileNameDisplay = document.getElementById('fileNameDisplay') as HTMLElement;
   const fileSizeDisplay = document.getElementById('fileSizeDisplay') as HTMLElement;
   const chooseFileText = document.getElementById('chooseFileText') as HTMLElement;
   const dropzone = document.getElementById('dropzone') as HTMLElement;
-
   if (fileInput) {
     fileInput.addEventListener('change', function () {
       if (fileInput.files && fileInput.files.length > 0) {
         const file = fileInput.files[0];
+        uploadedFile.value = file; // 保存文件到响应式变量
         let name = file.name;
         if (name.length > 28) name = name.slice(0, 12) + '...' + name.slice(-12);
         if (chooseFileText) chooseFileText.textContent = name;
@@ -35,6 +151,7 @@ onMounted(() => {
           fileSizeDisplay.classList.remove('hidden');
         }
       } else {
+        uploadedFile.value = null; // 清空文件
         if (chooseFileText) chooseFileText.textContent = 'Choose Files';
         if (fileNameDisplay) fileNameDisplay.classList.add('hidden');
         if (fileSizeDisplay) fileSizeDisplay.classList.add('hidden');
@@ -89,13 +206,21 @@ onMounted(() => {
     mediumOption.classList.remove('border-gray-200', 'hover:border-purple-500', 'hover:bg-purple-50');
     mediumOption.classList.add('border-purple-500', 'bg-purple-50');
   }
-
   // 文件选择按钮点击触发input
   const chooseFileBtn = document.getElementById('chooseFileBtn');
   if (chooseFileBtn && fileInput) {
     chooseFileBtn.addEventListener('click', function (e) {
       e.preventDefault();
       fileInput.click();
+    });
+  }
+
+  // 压缩按钮事件处理
+  const compressConfirmBtn = document.getElementById('compressConfirmBtn');
+  if (compressConfirmBtn) {
+    compressConfirmBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      compressVideo();
     });
   }
 })
@@ -176,10 +301,27 @@ onMounted(() => {
             </div>
             <div class="ml-10 text-gray-600 text-base">Preserve maximum quality with slight size reduction.</div>
           </label>
-        </div>
-        <div class="flex justify-center mt-8">
+        </div>        <div class="flex justify-center mt-8">
           <button id="compressConfirmBtn"
-            class="bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">Confirm</button>
+            :disabled="!uploadedFile || isCompressing || isLoading"
+            class="bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">
+            {{ isCompressing ? 'Compressing...' : 'Confirm' }}
+          </button>
+        </div>
+        
+        <!-- Progress and Status Display -->
+        <div v-if="isCompressing || message !== 'Loading FFmpeg...'" class="mt-6">
+          <div v-if="isCompressing" class="mb-4">
+            <div class="flex justify-between text-sm text-gray-600 mb-1">
+              <span>Progress</span>
+              <span>{{ compressionProgress }}%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+              <div class="bg-purple-600 h-2 rounded-full transition-all duration-300" 
+                   :style="{ width: compressionProgress + '%' }"></div>
+            </div>
+          </div>
+          <p class="text-center text-gray-700 font-medium">{{ message }}</p>
         </div>
       </div>
     </section>
