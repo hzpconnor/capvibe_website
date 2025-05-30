@@ -37,3 +37,4 @@ logs
 .wrangler
 .dev.vars*
 pages/AiTools/FFmpegDemo.vue
+pages/AiTools/video-compressor.html
