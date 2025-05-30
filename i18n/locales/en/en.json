@@ -422,26 +422,23 @@
     },
     "FILE_UPLOAD": {
       "CHOOSE_FILES": "Choose Files",
-      "MAX_FILE_SIZE": "Max file size 1GB.",
-      "SIGN_UP_MORE": "Sign Up for more",
-      "TERMS_AGREEMENT": "By proceeding, you agree to our",
-      "TERMS_LINK": "Terms of Use"
+      "MAX_SIZE": "Max file size 1GB.",
+      "SIGN_UP": "Sign Up",
+      "FOR_MORE": "for more",
+      "AGREEMENT_PREFIX": "By proceeding, you agree to our",
+      "TERMS_OF_USE": "Terms of Use"
     },
     "COMPRESS_OPTIONS": {
       "TITLE": "Compress",
-      "MEDIUM": {
-        "LABEL": "Medium",
-        "DESCRIPTION": "Balanced quality, size, and speed."
-      },
-      "HIGH": {
-        "LABEL": "High",
-        "DESCRIPTION": "Sharper image, larger file, and a slower process."
-      },
-      "LOW": {
-        "LABEL": "Low",
-        "DESCRIPTION": "Fastest process, smallest file, lowest quality. Great for messages."
-      },
-      "CONFIRM_BUTTON": "Confirm"
+      "MEDIUM_LABEL": "Medium Compression",
+      "MEDIUM_DESCRIPTION": "Balanced quality, size, and speed.",
+      "HIGH_LABEL": "High Compression",
+      "HIGH_DESCRIPTION": "Maximum file size reduction with good quality.",
+      "LOW_LABEL": "Low Compression",
+      "LOW_DESCRIPTION": "Preserve maximum quality with slight size reduction.",
+      "BUTTON_COMPRESSING": "Compressing...",
+      "BUTTON_CONFIRM": "Confirm",
+      "PROGRESS_LABEL": "Progress"
     },
     "COMPRESS_RESULT": {
       "COMPRESSING": "Compressing...",

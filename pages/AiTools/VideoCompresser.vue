@@ -246,7 +246,7 @@ onMounted(() => {
           <button id="chooseFileBtn" type="button"
             class="bg-purple-500 hover:bg-purple-600 text-white font-semibold text-xl px-10 py-4 rounded-lg shadow-lg flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-purple-400 w-full max-w-xs justify-center">
             <i class="fa-solid fa-file-arrow-up text-2xl"></i>
-            <span id="chooseFileText">Choose Files</span>
+            <span id="chooseFileText">{{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.CHOOSE_FILES') }}</span>
             <i class="fa-solid fa-chevron-down ml-2 text-base"></i>
           </button>
           <input id="fileInput" type="file" accept="video/*" class="hidden" />
@@ -256,11 +256,10 @@ onMounted(() => {
         </label>
         <div id="fileInfo" class="mt-4 text-gray-700 text-base font-medium hidden"></div>
         <div class="mt-2 text-gray-500 text-sm">
-          Max file size 1GB. <a href="/signup.html" class="text-purple-600 hover:underline">Sign Up</a> for more
+          {{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.MAX_SIZE') }} <a href="/signup.html" class="text-purple-600 hover:underline">{{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.SIGN_UP') }}</a> {{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.FOR_MORE') }}
         </div>
         <div class="mt-1 text-xs text-gray-400">
-          By proceeding, you agree to our <a href="/terms.html" class="underline hover:text-purple-400">Terms of
-            Use</a>.
+          {{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.AGREEMENT_PREFIX') }} <a href="/terms.html" class="underline hover:text-purple-400">{{ $t('VIDEO_COMPRESSOR.FILE_UPLOAD.TERMS_OF_USE') }}</a>.
         </div>
       </div>
     </section>
@@ -268,7 +267,7 @@ onMounted(() => {
     <!-- Compress Option Section -->
     <section class="max-w-2xl mx-auto px-4 mb-16">
       <div class="bg-white/90 rounded-2xl shadow-lg p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-6">Compress</h2>
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.TITLE') }}</h2>
         <div id="compressOptions" class="flex flex-col gap-4">
           <label
             class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
@@ -276,9 +275,9 @@ onMounted(() => {
             <div class="flex items-center gap-4">
               <input type="radio" name="compressLevel" value="medium"
                 class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" checked />
-              <span class="text-xl font-semibold text-gray-900">Medium Compression</span>
+              <span class="text-xl font-semibold text-gray-900">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.MEDIUM_LABEL') }}</span>
             </div>
-            <div class="ml-10 text-gray-600 text-base">Balanced quality, size, and speed.</div>
+            <div class="ml-10 text-gray-600 text-base">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.MEDIUM_DESCRIPTION') }}</div>
           </label>
           <label
             class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
@@ -286,9 +285,9 @@ onMounted(() => {
             <div class="flex items-center gap-4">
               <input type="radio" name="compressLevel" value="high"
                 class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
-              <span class="text-xl font-semibold text-gray-900">High Compression</span>
+              <span class="text-xl font-semibold text-gray-900">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.HIGH_LABEL') }}</span>
             </div>
-            <div class="ml-10 text-gray-600 text-base">Maximum file size reduction with good quality.</div>
+            <div class="ml-10 text-gray-600 text-base">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.HIGH_DESCRIPTION') }}</div>
           </label>
           <label
             class="bg-white border-2 border-gray-200 rounded-2xl cursor-pointer transition-all p-5 group hover:border-purple-500 hover:bg-purple-50"
@@ -296,15 +295,15 @@ onMounted(() => {
             <div class="flex items-center gap-4">
               <input type="radio" name="compressLevel" value="low"
                 class="w-5 h-5 text-purple-600 border-purple-300 focus:ring-purple-500" />
-              <span class="text-xl font-semibold text-gray-900">Low Compression</span>
+              <span class="text-xl font-semibold text-gray-900">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.LOW_LABEL') }}</span>
             </div>
-            <div class="ml-10 text-gray-600 text-base">Preserve maximum quality with slight size reduction.</div>
+            <div class="ml-10 text-gray-600 text-base">{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.LOW_DESCRIPTION') }}</div>
           </label>
         </div>        <div class="flex justify-center mt-8">
           <button id="compressConfirmBtn"
             :disabled="!uploadedFile || isCompressing || isLoading"
             class="bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-lg font-semibold px-10 py-4 rounded-xl shadow-lg transition">
-            {{ isCompressing ? 'Compressing...' : 'Confirm' }}
+            {{ isCompressing ? $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.BUTTON_COMPRESSING') : $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.BUTTON_CONFIRM') }}
           </button>
         </div>
         
@@ -312,7 +311,7 @@ onMounted(() => {
         <div v-if="isCompressing || message !== 'Loading FFmpeg...'" class="mt-6">
           <div v-if="isCompressing" class="mb-4">
             <div class="flex justify-between text-sm text-gray-600 mb-1">
-              <span>Progress</span>
+              <span>{{ $t('VIDEO_COMPRESSOR.COMPRESS_OPTIONS.PROGRESS_LABEL') }}</span>
               <span>{{ compressionProgress }}%</span>
             </div>
             <div class="w-full bg-gray-200 rounded-full h-2">
