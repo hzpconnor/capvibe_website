@@ -101,7 +101,7 @@ export default {
         {
           name: 'VideoCompresser',
           path: 'videoCompresser',
-          component: () => import('~/pages/AiTools/VideoCompresser.vue'),          
+          component: () => import('~/pages/AiTools/VideoCompressor.vue'),          
           meta: {
             title: 'FOREGROUND.FREE_AI_TOOLS.TOOLS.VIDEO_COMPRESSOR.NAME',
             description: 'FOREGROUND.FREE_AI_TOOLS.TOOLS.VIDEO_COMPRESSOR.DESCRIPTION',
